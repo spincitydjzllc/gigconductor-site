@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="GigConductor LLC Privacy Policy — what information the GigConductor booking platform collects, how it is used, and how Google Calendar data is handled in Calendar Connect." />
+    <link rel="icon" href="/assets/gigconductor-icon.png" type="image/png" />
+    <title>Privacy Policy — GigConductor LLC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --navy: #0e1454;
+        --navy-deep: #0a0e3d;
+        --navy-panel: #141b66;
+        --cyan: #22d3ee;
+        --blue: #1e8fff;
+        --cork: #b06a28;
+        --gold: #e8b84b;
+        --amber: #d98a2b;
+        --ink: #ffffff;
+        --ink-soft: #c9cdf5;
+        --ink-mute: #9aa1d8;
+        --line: rgba(255, 255, 255, 0.14);
+        --card: rgba(255, 255, 255, 0.045);
+        --card-strong: rgba(255, 255, 255, 0.08);
+        --radius: 14px;
+      }
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--navy);
+        color: var(--ink);
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { max-width: 100%; display: block; height: auto; }
+      a { color: var(--cyan); }
+      a:focus-visible, button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+      h1, h2, h3 { font-family: "Poppins", "Inter", system-ui, sans-serif; line-height: 1.15; margin: 0; }
+      p { margin: 0; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- header ---------- */
+      header {
+        position: sticky; top: 0; z-index: 20;
+        background: rgba(10, 14, 61, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px; margin: 0 auto; padding: 10px 20px;
+        display: flex; align-items: center; gap: 20px;
+      }
+      .bar .brand { display: flex; align-items: center; min-height: 44px; }
+      .bar .brand img { width: min(218px, 47vw); height: auto; }
+      .bar nav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
+      .bar nav a {
+        color: var(--ink-soft); text-decoration: none; font-weight: 500; font-size: 15px;
+        padding: 8px 10px; border-radius: 8px; min-height: 36px; display: inline-flex; align-items: center;
+      }
+      .bar nav a:hover { color: #fff; background: var(--card-strong); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 44px; padding: 10px 20px; border-radius: 999px;
+        font-family: "Poppins", sans-serif; font-weight: 700; font-size: 15px;
+        text-decoration: none; border: 0; cursor: pointer; white-space: nowrap;
+      }
+      .btn-primary { background: var(--cyan); color: #06121f; }
+      .btn-primary:hover { background: #4de0f5; }
+      .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+      .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+      .bar .btn { padding: 8px 16px; min-height: 40px; }
+
+      /* ---------- hero ---------- */
+      .hero { text-align: center; padding: 44px 20px 8px; }
+      .hero .lockup {
+        width: min(520px, 92vw); margin-left: auto; margin-right: auto;
+        border-radius: 18px; overflow: hidden;
+        display: flex; align-items: center; justify-content: center;
+      }
+      /* Hero uses the master lockup (transparent background, figure standing
+         clear above the wordmark) — no shift needed; the figure and wordmark
+         are already centered on the same axis in the master artwork. */
+      .hero .lockup img { width: 100%; height: auto; margin-left: auto; margin-right: auto; }
+      .hero h1 {
+        font-size: clamp(40px, 7vw, 68px); font-weight: 800; letter-spacing: -0.02em;
+        margin: 28px 0 12px;
+      }
+      .hero h1 .eq { color: var(--cyan); }
+      .hero .tagline {
+        font-family: "Poppins", sans-serif; font-weight: 600;
+        font-size: clamp(19px, 2.6vw, 24px); line-height: 1.4; letter-spacing: -0.01em;
+        color: #fff; max-width: 620px; margin: 0 auto 14px;
+      }
+      .hero .tagline .yrs { color: var(--cyan); }
+      .hero .lede { max-width: 640px; margin: 0 auto; font-size: 19px; color: var(--ink-soft); }
+      .hero .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 28px 0 16px; }
+      .hero .meta { font-size: 14px; color: var(--ink-mute); letter-spacing: 0.04em; }
+      .hero .meta a { color: var(--ink-mute); text-decoration: none; border-bottom: 1px solid var(--line); }
+      .hero .meta a:hover { color: var(--cyan); }
+
+      /* ---------- equalizer strip ---------- */
+      .eq-strip {
+        display: flex; align-items: flex-end; justify-content: center; gap: 5px;
+        height: 44px; padding: 0 20px; margin: 44px auto 0; max-width: 720px;
+        overflow: hidden;
+      }
+      .eq-strip i {
+        display: block; width: 7px; border-radius: 4px 4px 0 0;
+        background: var(--cyan); height: 30%;
+        animation: eq 2.2s ease-in-out infinite;
+      }
+      .eq-strip i:nth-child(3n) { background: var(--blue); }
+      .eq-strip i:nth-child(4n) { background: #4de0f5; animation-delay: .35s; }
+      .eq-strip i:nth-child(5n) { animation-delay: .7s; }
+      .eq-strip i:nth-child(7n) { animation-delay: 1.05s; }
+      @keyframes eq { 0%, 100% { height: 18%; } 50% { height: 96%; } }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .eq-strip i { animation: none; height: 42%; }
+      }
+
+      /* ---------- sections ---------- */
+      section { padding: 72px 0; }
+      .kicker {
+        font-family: "Poppins", sans-serif; font-weight: 700; font-size: 13px;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan);
+        margin-bottom: 12px;
+      }
+      section h2 { font-size: clamp(28px, 4.4vw, 40px); font-weight: 700; letter-spacing: -0.015em; margin-bottom: 12px; }
+      .section-intro { max-width: 640px; color: var(--ink-soft); font-size: 18px; }
+      .section-intro + * { margin-top: 32px; }
+
+      /* ---------- how a gig runs ---------- */
+      .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; counter-reset: step; }
+      .flow li {
+        counter-increment: step;
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 20px 20px 18px; position: relative;
+      }
+      .flow li::before {
+        content: counter(step, decimal-leading-zero);
+        font-family: "Poppins", sans-serif; font-weight: 800; font-size: 15px; color: var(--cyan);
+        display: block; margin-bottom: 8px; letter-spacing: 0.06em;
+      }
+      .flow h3 { font-size: 18px; margin-bottom: 6px; }
+      .flow p { color: var(--ink-soft); font-size: 15.5px; }
+      .privacy {
+        margin-top: 14px; background: var(--card-strong); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 18px 20px; font-size: 15.5px; color: var(--ink-soft);
+      }
+      .privacy strong { color: #fff; }
+
+      /* ---------- audiences ---------- */
+      .audiences { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+      .audiences li {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px 16px; font-size: 15px;
+      }
+      .audiences strong { display: block; font-family: "Poppins", sans-serif; font-size: 16px; margin-bottom: 4px; }
+      .audiences span { color: var(--ink-soft); font-size: 14px; line-height: 1.5; display: block; }
+
+      /* ---------- your own copy ---------- */
+      .own { background: var(--navy-deep); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .own-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: start; }
+      .own-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+      .own-list li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+      .own-list strong { font-family: "Poppins", sans-serif; font-size: 16px; display: block; margin-bottom: 2px; }
+      .own-list span { color: var(--ink-soft); font-size: 15px; }
+      .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 0; }
+      .steps li { counter-increment: step; padding: 16px 0 16px 52px; position: relative; border-bottom: 1px solid var(--line); }
+      .steps li:last-child { border-bottom: 0; }
+      .steps li::before {
+        content: counter(step);
+        position: absolute; left: 0; top: 14px; width: 34px; height: 34px; border-radius: 50%;
+        background: var(--cyan); color: #06121f; font-family: "Poppins", sans-serif; font-weight: 800;
+        display: flex; align-items: center; justify-content: center; font-size: 15px;
+      }
+      .steps strong { font-family: "Poppins", sans-serif; font-size: 16px; display: block; margin-bottom: 2px; }
+      .steps span { color: var(--ink-soft); font-size: 15px; }
+
+      /* ---------- pricing ---------- */
+      .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .tier {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 24px 22px; display: flex; flex-direction: column;
+      }
+      .tier.featured { border-color: var(--gold); background: rgba(232, 184, 75, 0.07); }
+      .tier .tag {
+        font-family: "Poppins", sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.12em;
+        text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+      }
+      .tier h3 { font-size: 21px; }
+      .tier .price { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 34px; margin: 10px 0 2px; letter-spacing: -0.02em; }
+      .tier .price small { font-size: 16px; font-weight: 600; color: var(--ink-mute); }
+      .tier .per { color: var(--ink-mute); font-size: 14px; margin-bottom: 14px; }
+      .tier ul { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 8px; color: var(--ink-soft); font-size: 15px; }
+      .tier ul li { padding-left: 22px; position: relative; }
+      .tier ul li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); }
+      .tier.featured ul li::before { background: var(--gold); }
+      .tier .btn { margin-top: auto; }
+      .pricing-note { margin-top: 18px; color: var(--ink-mute); font-size: 14.5px; max-width: 640px; }
+
+      /* ---------- brand kit ---------- */
+      .kit { background: var(--navy-deep); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .kit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .kit-card {
+        border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+        background: var(--navy); display: flex; flex-direction: column;
+      }
+      .kit-card .preview { display: flex; align-items: center; justify-content: center; min-height: 170px; padding: 14px; }
+      .kit-card .preview img { max-height: 150px; width: auto; height: auto; max-width: 100%; object-fit: contain; }
+      .kit-card .preview.on-white { background: #ffffff; }
+      .kit-card .preview.on-black { background: #111111; }
+      .kit-card .preview.square img { max-height: 140px; }
+      .kit-card .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+      .kit-card h3 { font-size: 17px; }
+      .kit-card p { color: var(--ink-soft); font-size: 14.5px; flex: 1; }
+      .kit-card .dl {
+        margin-top: 12px; display: inline-flex; align-items: center; gap: 6px;
+        font-weight: 600; font-size: 14.5px; color: var(--cyan); text-decoration: none;
+        min-height: 36px; padding: 6px 0;
+      }
+      .kit-card .dl:hover { text-decoration: underline; }
+      .kit-note { margin-top: 18px; color: var(--ink-mute); font-size: 14.5px; max-width: 720px; }
+
+      /* ---------- palette ---------- */
+      .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+      .swatch {
+        border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+        background: var(--card); text-align: left; padding: 0; cursor: pointer; color: var(--ink);
+        font-family: inherit; min-height: 44px;
+      }
+      .swatch .chip { height: 64px; }
+      .swatch .label { padding: 12px 14px 14px; display: block; }
+      .swatch .label strong { display: block; font-family: "Poppins", sans-serif; font-size: 15px; }
+      .swatch .label span { color: var(--ink-soft); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+      .swatch .label em { display: block; font-style: normal; color: var(--cyan); font-size: 12.5px; min-height: 18px; margin-top: 2px; }
+      .type-note { margin-top: 18px; color: var(--ink-soft); font-size: 15.5px; max-width: 640px; }
+      .type-note strong { color: #fff; }
+
+      /* ---------- stats / proof strip ---------- */
+      .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:28px; text-align:left; }
+      .stat { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px; }
+      .stat b { display:block; font-family:"Poppins",sans-serif; font-size:26px; line-height:1; color:#fff; }
+      .stat span { display:block; color:var(--ink-soft); font-size:13.5px; line-height:1.45; margin-top:6px; }
+      .stat em { display:block; font-style:normal; color:var(--cyan); font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; margin-bottom:8px; }
+
+      /* ---------- logins ---------- */
+      .platform-statement {
+        font-family:"Poppins",sans-serif; font-weight:700;
+        font-size:clamp(20px, 3vw, 28px); line-height:1.35; letter-spacing:-0.01em;
+        color:#fff; max-width:760px; margin-top:30px; margin-bottom:28px;
+      }
+      .platform-statement .sys { color:var(--cyan); }
+      .login-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+      .login-card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px 18px; }
+      .login-card .num { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:"Poppins",sans-serif; font-weight:800; font-size:15px; margin-bottom:12px; }
+      .login-card h3 { font-size:19px; margin-bottom:6px; }
+      .login-card p { color:var(--ink-soft); font-size:14.5px; line-height:1.55; }
+      .login-card ul { margin:12px 0 0; padding:0 0 0 16px; color:var(--ink-soft); font-size:14px; line-height:1.6; }
+      .one-app { margin-top:14px; border:1px solid rgba(34,211,238,.35); background:rgba(34,211,238,.07); border-radius:var(--radius); padding:18px 20px; display:flex; gap:16px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+      .one-app p { color:var(--ink-soft); font-size:15.5px; max-width:680px; }
+      .one-app strong { color:#fff; }
+
+      /* ---------- proof / built ---------- */
+      .proof-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+      .proof-card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px; }
+      .proof-card h3 { font-size:17px; margin-bottom:6px; }
+      .proof-card p, .proof-card li { color:var(--ink-soft); font-size:15px; }
+      .proof-card ul { margin:8px 0 0; padding-left:18px; }
+      .badge { display:inline-block; font-family:"Poppins",sans-serif; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:5px 8px; border-radius:999px; margin-bottom:10px; }
+      .badge-live { background:var(--cyan); color:#06121f; }
+      .badge-proof { background:var(--gold); color:#221a00; }
+      .badge-sealed { background:#fff; color:var(--navy); }
+
+      /* ---------- inventory ---------- */
+      .inventory { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+      .inv-card { background:var(--navy); border:1px solid var(--line); border-radius:var(--radius); padding:18px; }
+      .inv-card h3 { font-size:16px; margin-bottom:10px; color:var(--cyan); }
+      .inv-card ul { list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+      .inv-card li { color:var(--ink-soft); font-size:14.5px; padding-left:18px; position:relative; }
+      .inv-card li::before { content:"✓"; position:absolute; left:0; color:var(--cyan); font-weight:700; }
+
+      /* ---------- sale packet ---------- */
+      .packet { background:#fff; color:#10123a; border-radius:18px; overflow:hidden; }
+      .packet-top { background:var(--navy-deep); color:#fff; padding:28px; display:flex; gap:20px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+      .packet-top h3 { font-size:26px; color:#fff; }
+      .packet-top p { color:var(--ink-soft); max-width:560px; margin-top:6px; font-size:15.5px; }
+      .packet-top .packet-tagline { font-family:"Poppins",sans-serif; font-weight:600; font-size:17px; line-height:1.45; color:var(--cyan); max-width:560px; margin-top:8px; }
+      .packet-body { padding:24px 28px 28px; }
+      .packet-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+      .packet-item { border:1px solid #e2e4f2; border-radius:12px; padding:14px; background:#f7f8ff; }
+      .packet-item b { display:block; font-family:"Poppins",sans-serif; font-size:14px; margin-bottom:4px; }
+      .packet-item span { font-size:13.5px; color:#4a4e7a; line-height:1.5; display:block; }
+      .packet-item em { display:block; font-style:normal; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#6b6fa3; margin-bottom:6px; }
+      .packet-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+      .btn-navy { background:var(--navy); color:#fff; }
+      .btn-outline-navy { background:#fff; color:var(--navy); border:1.5px solid #c9cdf5; }
+      .packet-note { margin-top:14px; font-size:13.5px; color:#5a5e8a; }
+      #copyStatus { font-size:14px; color:#0e7a3e; font-weight:600; min-height:20px; }
+
+      /* ---------- social ---------- */
+      .social-card {
+        display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 24px;
+      }
+      .social-card img { width: 96px; height: 96px; border-radius: 50%; border: 3px solid var(--cyan); flex: none; }
+      .social-card .who { flex: 1; min-width: 220px; }
+      .social-card h3 { font-size: 22px; }
+      .social-card p { color: var(--ink-soft); font-size: 15.5px; margin-top: 4px; max-width: 520px; }
+
+      /* ---------- document pages (privacy / terms) ---------- */
+      .doc-wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 72px; }
+      .doc-back {
+        display: inline-flex; align-items: center; min-height: 36px;
+        font-size: 14.5px; font-weight: 600; text-decoration: none; margin-bottom: 26px;
+      }
+      .doc-back:hover { text-decoration: underline; }
+      .doc-wrap h1 { font-size: clamp(30px, 5vw, 42px); font-weight: 800; letter-spacing: -0.02em; }
+      .doc-updated { color: var(--ink-mute); font-size: 15px; margin: 12px 0 30px; }
+      .doc-wrap h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin: 36px 0 10px; }
+      .doc-wrap p { color: var(--ink-soft); margin-bottom: 14px; }
+      .doc-wrap ul { color: var(--ink-soft); margin: 0 0 14px; padding-left: 22px; display: grid; gap: 9px; }
+      .doc-wrap li strong { color: #fff; }
+      .doc-wrap a { color: var(--cyan); }
+      .doc-sign {
+        border-top: 1px solid var(--line); margin-top: 40px; padding-top: 18px;
+        color: var(--ink-mute); font-size: 15px;
+      }
+
+      /* ---------- footer ---------- */
+      .cta-band { text-align: center; padding: 72px 20px 64px; }
+      .cta-band h2 { font-size: clamp(30px, 5vw, 44px); }
+      .cta-band p { color: var(--ink-soft); font-size: 18px; max-width: 560px; margin: 12px auto 26px; }
+      footer { border-top: 1px solid var(--line); padding: 28px 20px 36px; color: var(--ink-mute); font-size: 14px; }
+      footer .wrap { display: flex; gap: 8px 24px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+      footer a { color: var(--ink-soft); text-decoration: none; }
+      footer a:hover { color: var(--cyan); }
+
+      @media (max-width: 860px) {
+        .flow { grid-template-columns: 1fr; }
+        .audiences { grid-template-columns: repeat(2, 1fr); }
+        .own-grid { grid-template-columns: 1fr; gap: 28px; }
+        .tiers { grid-template-columns: 1fr; }
+        .kit-grid { grid-template-columns: repeat(2, 1fr); }
+        .swatches { grid-template-columns: repeat(2, 1fr); }
+        .bar nav { display: none; }
+        .stats { grid-template-columns:repeat(2,1fr); }
+        .login-grid { grid-template-columns:repeat(2,1fr); }
+        .proof-grid { grid-template-columns:1fr; }
+        .inventory { grid-template-columns:1fr 1fr; }
+        .packet-grid { grid-template-columns:repeat(2,1fr); }
+      }
+      @media print {
+        header, .hero .cta, .eq-strip, .packet-actions, footer, .cta-band { display:none !important; }
+        body { background:#fff; color:#111; }
+        section { padding:24px 0; }
+        .packet { border:1px solid #ddd; }
+      }
+      @media (max-width: 560px) {
+        body { font-size: 16px; }
+        section { padding: 56px 0; }
+        .hero { padding-top: 28px; }
+        .hero .lockup { width: min(320px, 86vw); }
+        .hero h1 { margin-top: 20px; }
+        .kit-grid { grid-template-columns: 1fr; }
+        .audiences { grid-template-columns: 1fr; }
+        .social-card { flex-direction: column; align-items: flex-start; }
+        .bar .btn { margin-left: auto; }
+        .stats, .login-grid, .inventory, .packet-grid { grid-template-columns:1fr; }
+        .packet-top, .packet-body { padding:20px; }
+      }
+    
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="/" aria-label="GigConductor — home">
+          <img src="/assets/gigconductor-logo-header.png" alt="GigConductor" width="2561" height="547" />
+        </a>
+        <nav aria-label="Page">
+          <a href="/#how">How it runs</a>
+          <a href="/#platform">Platform</a>
+          <a href="/#proof">Built &amp; proven</a>
+          <a href="/#built">What&rsquo;s built</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="/#packet">Sale packet</a>
+          <a href="/#domain">Go live</a>
+          <a href="/#brand-kit">Brand kit</a>
+        </nav>
+        <a class="btn btn-primary" href="mailto:josh@spincitydjzllc.com?subject=GigConductor%20pilot%20—%20I%27d%20like%20to%20talk&amp;body=Hi%20Josh%2C%0A%0AWe%27d%20like%20to%20talk%20about%20a%20GigConductor%20pilot%20for%20our%20company.%0A%0ACompany%3A%20%0ARoster%20size%3A%20%0A%0AThanks!">Join the pilot</a>
+      </div>
+    </header>
+
+    <main>
+<div class="doc-wrap">
+        <a class="doc-back" href="/">&larr; Back to GigConductor</a>
+        <h1>Privacy Policy — GigConductor LLC</h1>
+        <p class="doc-updated">Last updated: December 19, 2026</p>
+
+        <p>GigConductor LLC (&ldquo;GigConductor&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) provides a booking and scheduling platform that gig-crew businesses (&ldquo;operators&rdquo;) lease to run their own bookings. Operators use GigConductor under their own company branding; their clients and talent use the platform through the operator they work with. This Privacy Policy explains what information the platform collects, how it is used, and the choices you have. It applies to gigconductor.com, the GigConductor platform and apps, and our communications with operators, clients, and talent.</p>
+
+        <h2>Information we collect</h2>
+        <p>We collect only the information needed to run the platform and its bookings:</p>
+        <ul>
+          <li><strong>Account information</strong> — your name, email address, phone number, and the company (operator) your account belongs to.</li>
+          <li><strong>Booking and scheduling data</strong> — event dates, times, venues and locations, the services booked, scheduling and availability information, and check-in records for bookings.</li>
+          <li><strong>Communications</strong> — messages and notifications sent through the platform about bookings, and messages you send us for support.</li>
+          <li><strong>Payment information</strong> — GigConductor does not process payments for operators&rsquo; bookings. Operators collect and pay out money through their own payment providers. The only payments GigConductor itself receives are lease fees from operators, handled by our payment provider; we do not store full card numbers.</li>
+        </ul>
+
+        <h2>How we use your information</h2>
+        <p>We use your information to provide the platform: running bookings and schedules for operators, sending booking-related notifications (such as offers, confirmations, reminders, and check-ins) by email and push notification, responding to support questions, and keeping records of bookings.</p>
+        <p>GigConductor does not send SMS text messages. If you receive text messages about a booking, they come from your operator, who uses their own texting provider under their own terms — ask your operator about their texting practices. The same applies to payment processing: operators bring their own providers.</p>
+
+        <h2>Your company&rsquo;s data stays your company&rsquo;s</h2>
+        <p>Each operator&rsquo;s data is sealed inside that operator&rsquo;s own copy of the platform. Operators, clients, and talent can only see the information belonging to the company they are part of. We do not share one company&rsquo;s data with another company, and we do not sell personal information to anyone.</p>
+
+        <h2>Google Calendar and Google user data</h2>
+        <p>If you choose to connect your Google Calendar to the platform (an optional feature called Calendar Connect), here is exactly what happens:</p>
+        <ul>
+          <li><strong>Free/busy only.</strong> The platform reads only whether you are free or busy at a given time. It never reads your event titles, locations, descriptions, or attendees, and it stores only busy time blocks (start and end times) — nothing else from your calendar.</li>
+          <li><strong>Writing your bookings.</strong> When a booking is confirmed, the platform adds that booking as an event on your own Google Calendar so your schedule stays in the calendar you already use. If the booking changes or is cancelled, the platform updates or removes that event. The platform only ever creates, updates, or removes events that it created itself — it never touches your other events.</li>
+          <li><strong>Limited Use.</strong> GigConductor&rsquo;s use of information received from Google APIs adheres to the Google API Services User Data Policy, including its Limited Use requirements. Google user data is used only to provide and improve the Calendar Connect feature. It is never sold, never used for advertising, and never transferred to anyone else except as necessary to provide the feature, to comply with the law, or as part of a merger or acquisition with notice to users. No human at GigConductor reads Google user data except where needed for security, to comply with the law, or when you ask us to look into something with your consent.</li>
+          <li><strong>Disconnecting.</strong> You can disconnect your Google Calendar at any time from your account settings. Disconnecting stops all access immediately and removes our stored busy blocks; events the platform already added to your calendar stay there unless you delete them, and disconnecting stops any future updates to them.</li>
+        </ul>
+        <p>The same free/busy-only approach applies if you connect a calendar another way (for example, a published calendar link from Apple or Outlook): we read busy times only and store only busy blocks.</p>
+
+        <h2>Sharing</h2>
+        <p>We share information only as needed to carry out a booking — for example, a talent member&rsquo;s name and arrival details shared with the client or venue for their event, and a client&rsquo;s event details shared with the talent performing it, within the same operator&rsquo;s company — and with the service providers that power the platform (such as our hosting, email, and push notification providers), who may use it only to provide those services for us. We may also disclose information if required by law.</p>
+
+        <h2>Your choices</h2>
+        <p>You can turn off push notifications in the app or your device settings, manage email notifications in your account settings, disconnect a connected calendar at any time, and ask us to correct or delete your information by contacting us below. Operators administer their own companies&rsquo; accounts; if your account belongs to an operator, you can also contact your operator about your information.</p>
+        <p>We keep account and booking information while an account is active. When an operator&rsquo;s lease ends or an account is closed, we delete or de-identify that company&rsquo;s information on request, except records we must keep for legal or accounting reasons.</p>
+
+        <h2>Who can use the platform</h2>
+        <p>GigConductor is a business platform. Accounts are issued to operators, their clients, and their talent, and are not intended for anyone under 18.</p>
+
+        <h2>Contact us</h2>
+        <p>Questions about this policy: email <a href="mailto:josh@gigconductor.com">josh@gigconductor.com</a>.</p>
+        <p class="doc-sign">GigConductor LLC &middot; 2596 Salem Dr, Bensalem, PA 19020</p>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>GigConductor — run the whole show. One app · Admin / Operator / Client / Talent</span>
+        <span><a href="https://www.instagram.com/gigconductor/" target="_blank" rel="noopener">@gigconductor</a> &nbsp;·&nbsp; <a href="/#packet">gigconductor.com — Sale packet</a> &nbsp;·&nbsp; <a href="/privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="/terms">Terms</a></span>
+        <span>Packet &amp; brand kit current as of Dec 10, 2026.</span>
+      </div>
+    </footer>
+  </body>
+</html>
