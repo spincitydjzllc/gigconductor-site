@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T22:38:24.519Z",
+  "generatedAt": "2026-12-20T23:02:58.370Z",
   "source": "Built from the live pages of this repo (features/, industries/) + tools/help-bot-answers.json. Prices/Pilot count come from the console tiers API at runtime.",
   "tagline": "You Build The Business. We Conduct The Rest.",
   "fallbackTiers": [
@@ -173,7 +173,7 @@
     "email": "I don’t have an email address to give out, and the site doesn’t publish one. The fastest way to reach a person is the message form — leave your name and email and it goes straight to the team. I can open it right here.",
     "fallback": "I don’t have that one — I only answer from what’s on this website, and I’d rather say so than guess. I can help with Pricing, Features, Industries, Signing Up or Logging In — or I can pass your question to a person.",
     "humanDeal": "That’s one for Josh — leave your name and email and it goes straight to him.",
-    "operatorData": "I can’t see any business’s account, bookings or pay — every GigConductor copy is sealed, and I only know what’s on this public website. If you need your own copy, Find Your Business takes you to its login. Or I can pass a message to a person."
+    "operatorData": "I can’t see any business’s account, bookings or pay — every GigConductor copy is sealed, and I only know what’s on this public website. If you need your own copy, the Log In page takes the app address you were given at setup and doors you to its login. Or I can pass a message to a person."
   },
   "intents": [
     {
@@ -291,13 +291,13 @@
       ]
     },
     {
-      "answer": "Existing businesses log in through Find Your Business — every business has its own login on its own sealed copy, so there’s no shared GigConductor login. Pick your business there and you’ll land on its own app, where your own login works. Password help lives inside your own copy — if you’re stuck, I can pass a message to a person.",
+      "answer": "Every business logs in at its own app address — the one you were given at setup. There’s no shared GigConductor login, and no public list of businesses: your copy is sealed and private, by design. Enter your app address on the Log In page and it doors you straight to your own login. Password help lives inside your own copy — if you’re stuck, I can pass a message to a person.",
       "handoff": true,
       "id": "login",
       "links": [
         {
           "href": "/login",
-          "label": "Find Your Business"
+          "label": "Log In To Your Business"
         }
       ],
       "patterns": [
