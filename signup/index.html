@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Sign up for GigConductor — the booking system for businesses that run on talent. Pick a plan, then set up your company step by step." />
+    <link rel="icon" href="/assets/gigconductor-icon.png" type="image/png" />
+    <title>Sign up — GigConductor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --navy: #0e1454;
+        --navy-deep: #0a0e3d;
+        --navy-panel: #141b66;
+        --cyan: #22d3ee;
+        --blue: #1e8fff;
+        --gold: #e8b84b;
+        --ink: #ffffff;
+        --ink-soft: #c9cdf5;
+        --ink-mute: #9aa1d8;
+        --line: rgba(255, 255, 255, 0.14);
+        --card: rgba(255, 255, 255, 0.045);
+        --card-strong: rgba(255, 255, 255, 0.09);
+        --green: #34d399;
+        --red: #fda4af;
+        --radius: 14px;
+      }
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      body {
+        margin: 0;
+        background: var(--navy-deep);
+        color: var(--ink);
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+      }
+      h1, h2, h3 { font-family: "Poppins", "Inter", system-ui, sans-serif; line-height: 1.15; margin: 0; }
+      p { margin: 0; }
+      a { color: var(--cyan); }
+      a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+        outline: 3px solid var(--cyan); outline-offset: 2px; border-radius: 6px;
+      }
+      header {
+        background: rgba(10, 14, 61, 0.92);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 880px; margin: 0 auto; padding: 10px 20px;
+        display: flex; align-items: center; gap: 16px;
+      }
+      .bar .brand img { width: min(190px, 44vw); height: auto; display: block; }
+      .bar .home { margin-left: auto; color: var(--ink-soft); text-decoration: none; font-size: 14.5px; font-weight: 500; }
+      .bar .home:hover { color: #fff; }
+      main {
+        flex: 1; width: 100%; max-width: 880px; margin: 0 auto;
+        padding: 22px 20px 10px;
+        display: flex; flex-direction: column; justify-content: center;
+      }
+      .screen { display: none; }
+      .screen.active { display: block; animation: fade .18s ease-in; }
+      @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+      .eyebrow { color: var(--cyan); font-weight: 700; font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; }
+      h1 { font-size: clamp(26px, 5.4vw, 36px); font-weight: 800; margin: 6px 0 6px; }
+      .lede { color: var(--ink-soft); font-size: 16.5px; max-width: 56ch; }
+      .slogan { color: var(--ink-mute); font-style: italic; font-size: 14px; margin-top: 6px; }
+
+      /* plan screen */
+      .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 14px; }
+      .tier {
+        background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
+        padding: 16px 16px 14px; cursor: pointer; text-align: left; color: var(--ink);
+        font: inherit; width: 100%;
+      }
+      .tier:hover { border-color: var(--ink-mute); }
+      .tier.selected { border-color: var(--cyan); background: var(--card-strong); box-shadow: 0 0 0 1px var(--cyan) inset; }
+      .tier .tbadge {
+        display: inline-block; background: var(--gold); color: #231a02; font-size: 11px;
+        font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+        border-radius: 999px; padding: 2px 9px; margin-bottom: 7px;
+      }
+      .tier .tname { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 18px; }
+      .tier .tprice { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 27px; margin: 2px 0 0; }
+      .tier .tprice span { font-size: 14px; font-weight: 600; color: var(--ink-mute); }
+      .tier .ttag { color: var(--ink-soft); font-size: 13.5px; margin: 2px 0 8px; }
+      .tier ul { margin: 0; padding-left: 17px; color: var(--ink-soft); font-size: 13.5px; line-height: 1.55; }
+      .flat { color: var(--ink-mute); font-size: 13.5px; margin-top: 2px; }
+      .coderow { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+      .coderow input {
+        flex: 1 1 220px; background: var(--navy-panel); border: 1px solid var(--line);
+        border-radius: 10px; color: var(--ink); padding: 11px 13px; font-size: 15.5px;
+        text-transform: uppercase; letter-spacing: .04em;
+      }
+      .codemsg { min-height: 24px; margin-top: 8px; font-size: 14.5px; }
+      .codemsg.good { color: var(--green); font-weight: 600; }
+      .codemsg.bad { color: var(--red); }
+
+      /* buttons */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 46px; padding: 11px 22px; border-radius: 999px;
+        font-family: "Poppins", sans-serif; font-weight: 700; font-size: 15.5px;
+        text-decoration: none; border: 0; cursor: pointer; white-space: nowrap;
+      }
+      .btn-primary { background: var(--cyan); color: #06121f; }
+      .btn-primary:hover { background: #4de0f5; }
+      .btn-primary:disabled { opacity: .55; cursor: wait; }
+      .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+      .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+      .navrow { display: flex; gap: 10px; align-items: center; margin-top: 20px; flex-wrap: wrap; }
+      .skip { margin-left: auto; color: var(--ink-mute); font-size: 14.5px; background: none; border: 0; cursor: pointer; text-decoration: underline; font: inherit; }
+      .skip:hover { color: var(--ink); }
+
+      /* wizard */
+      .progress { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+      .progress .ptext { color: var(--ink-mute); font-size: 13.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+      .dots { display: flex; gap: 6px; margin-left: auto; }
+      .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); display: block; }
+      .dots i.on { background: var(--cyan); }
+      .dots i.done { background: var(--blue); }
+      .stepcard {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 20px 20px 8px;
+      }
+      .stepcard h2 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+      .stepcard .hint { color: var(--ink-soft); font-size: 14.5px; margin-bottom: 6px; }
+      label { display: block; font-size: 13.5px; color: var(--ink-mute); margin: 13px 0 5px; font-weight: 600; }
+      label .req { color: var(--gold); }
+      input[type=text], input[type=email], textarea {
+        width: 100%; background: var(--navy-panel); border: 1px solid var(--line);
+        border-radius: 10px; color: var(--ink); padding: 11px 13px; font-size: 15.5px; font: inherit;
+      }
+      textarea { min-height: 108px; resize: vertical; }
+      input[type=file] { color: var(--ink-soft); font-size: 14.5px; margin: 4px 0 10px; }
+      .ferr { color: var(--red); font-size: 14.5px; min-height: 22px; margin-top: 10px; }
+
+      /* confirmation */
+      .stages { margin: 16px 0 4px; display: grid; gap: 9px; }
+      .stage { display: flex; gap: 12px; align-items: baseline; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+      .stage b { font-family: "Poppins", sans-serif; color: var(--cyan); font-size: 14px; white-space: nowrap; }
+      .stage span { color: var(--ink-soft); font-size: 14.5px; }
+      footer { max-width: 880px; margin: 0 auto; width: 100%; padding: 12px 20px 18px; color: var(--ink-mute); font-size: 13px; display: flex; gap: 16px; flex-wrap: wrap; }
+      footer a { color: var(--ink-mute); }
+      @media (max-width: 680px) {
+        main { padding-top: 16px; justify-content: flex-start; }
+        .tiers { grid-template-columns: 1fr; gap: 9px; margin: 14px 0 10px; }
+        .tier { padding: 11px 14px 10px; }
+        .tier .tprice { font-size: 22px; }
+        .tier ul { display: none; }
+        .tier .ttag { margin-bottom: 0; }
+        .stepcard { padding: 16px 15px 4px; }
+        textarea { min-height: 88px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="/" aria-label="GigConductor home">
+          <img src="/assets/gigconductor-logo-header.png" alt="GigConductor" />
+        </a>
+        <a class="home" href="/">← gigconductor.com</a>
+      </div>
+    </header>
+
+    <main id="app">
+      <!-- ============ SCREEN: PLAN ============ -->
+      <section class="screen active" id="screen-plan">
+        <div class="eyebrow">Sign up</div>
+        <h1>Run the whole show.</h1>
+        <p class="lede">One system for your roster, clients, bookings, check-ins, invoices and pay — in your own private copy, under your own name.</p>
+        <p class="slogan">A booking system built on 30+ years of experience, so yours doesn&rsquo;t need any.</p>
+
+        <div class="tiers" id="tiers" role="radiogroup" aria-label="Plans">
+          <p class="lede" id="tiers-loading">Loading plans…</p>
+        </div>
+        <p class="flat">Flat per business — never per seat. Cancel anytime; your data export is always yours.</p>
+
+        <div class="coderow">
+          <input type="text" id="code-input" placeholder="Have a code? Type it here" autocomplete="off" aria-label="Promo code" />
+          <button class="btn btn-ghost" type="button" id="code-apply">Apply code</button>
+        </div>
+        <p class="codemsg" id="code-msg" role="status"></p>
+
+        <div class="navrow">
+          <button class="btn btn-primary" type="button" id="plan-continue">Continue →</button>
+        </div>
+      </section>
+
+      <!-- ============ WIZARD STEPS (rendered by JS) ============ -->
+      <section class="screen" id="screen-step">
+        <div class="progress">
+          <span class="ptext" id="step-label">Step 1 of 6</span>
+          <span class="dots" id="step-dots" aria-hidden="true"></span>
+        </div>
+        <div class="stepcard">
+          <h2 id="step-title"></h2>
+          <p class="hint" id="step-hint"></p>
+          <div id="step-fields"></div>
+          <p class="ferr" id="step-err" role="alert"></p>
+        </div>
+        <div class="navrow">
+          <button class="btn btn-ghost" type="button" id="step-back">← Back</button>
+          <button class="btn btn-primary" type="button" id="step-next">Continue →</button>
+          <button class="skip" type="button" id="step-skip" hidden>Skip for now</button>
+        </div>
+      </section>
+
+      <!-- ============ SCREEN: DONE ============ -->
+      <section class="screen" id="screen-done">
+        <div class="eyebrow">You&rsquo;re in</div>
+        <h1 id="done-title">Welcome aboard.</h1>
+        <p class="lede" id="done-deal" hidden></p>
+        <p class="lede">Your signup is with the GigConductor team. We set up every business by hand — your branding, your people, your rates — so what happens next is personal, not automatic:</p>
+        <div class="stages">
+          <div class="stage"><b>1 · Handover</b><span>Anything you skipped, send it in whatever format you have it. Cleaning it up is our job.</span></div>
+          <div class="stage"><b>2 · We build your copy</b><span>Your own private system at your address, with your name and logo on it.</span></div>
+          <div class="stage"><b>3 · Walkthrough</b><span>You check the loaded roster, clients and schedule, and we run one full booking together — offer to invoice.</span></div>
+          <div class="stage"><b>4 · Training</b><span>One session for you, one short one for your managers. You hand logins to your talent in person.</span></div>
+          <div class="stage"><b>5 · Go live</b><span>Your copy opens with your real schedule already in it.</span></div>
+        </div>
+        <p class="slogan">Watch the email you gave us — a person replies, not a bot.</p>
+      </section>
+    </main>
+
+    <footer>
+      <span>© GigConductor LLC</span>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+    </footer>
+
+    <script>
+      "use strict";
+      var API = new URLSearchParams(location.search).get("api") || "https://admin.gigconductor.com";
+
+      var state = {
+        tiers: [],
+        tier: null,
+        code: "",
+        codeTier: null,
+        dealMessage: "",
+        logoDataUrl: "",
+        step: 0,
+        answers: {}
+      };
+
+      var STEPS = [
+        {
+          title: "Your business",
+          hint: "The basics — this is the name your clients and talent will see.",
+          fields: [
+            { key: "bizName", label: "Business name", req: true, type: "text", ph: "e.g. Silver Sound Entertainment" },
+            { key: "bizAddress", label: "Business address", type: "text", ph: "Street, city, state" },
+            { key: "contactEmail", label: "Contact email", req: true, type: "email", ph: "you@yourcompany.com" },
+            { key: "logo", label: "Logo (optional — you can send it later)", type: "file" }
+          ]
+        },
+        {
+          title: "The owner login",
+          hint: "One person gets full access — every part of the system, money included.",
+          fields: [
+            { key: "ownerName", label: "Owner's full name", req: true, type: "text", ph: "First and last name" },
+            { key: "ownerEmail", label: "Owner's email", req: true, type: "email", ph: "This becomes the sign-in" }
+          ]
+        },
+        {
+          title: "Your address + business email",
+          hint: "Where your system will live, and the address your invoices and notifications come from. Not sure yet? Skip it — we'll sort it out together.",
+          skippable: true,
+          fields: [
+            { key: "webAddress", label: "Web address you'd like", type: "text", ph: "e.g. app.yourcompany.com — or your own domain" },
+            { key: "bizEmail", label: "Business email (invoices come from)", type: "email", ph: "bookings@yourcompany.com" }
+          ]
+        },
+        {
+          title: "Your roster + clients",
+          hint: "Paste them in any format — names, emails, phone numbers. A spreadsheet, a list, whatever you have. Or skip and send it later.",
+          skippable: true,
+          fields: [
+            { key: "rosterClients", label: "Your talent and your clients", type: "textarea", ph: "Talent: name, email, phone…\nClients: business, address, contact…" }
+          ]
+        },
+        {
+          title: "Your rate card",
+          hint: "What you charge clients, what you pay your talent, any house-cut or commission rules. Plain words are fine — we turn it into settings.",
+          skippable: true,
+          fields: [
+            { key: "rateCard", label: "Your rates", type: "textarea", ph: "e.g. Weddings $1,200 · talent paid $400 flat · clubs $350, talent $300…" }
+          ]
+        },
+        {
+          title: "Your upcoming schedule",
+          hint: "Booked work coming up — dates, clients, who's on. It goes in before launch so your system opens with real work in it. Or skip and send it later.",
+          skippable: true,
+          fields: [
+            { key: "schedule", label: "Upcoming bookings", type: "textarea", ph: "Jan 9 — The Fillmore — DJ + host…\nJan 16 — Private wedding — two talent…" }
+          ]
+        }
+      ];
+
+      function $(id) { return document.getElementById(id); }
+      function show(id) {
+        document.querySelectorAll(".screen").forEach(function (s) { s.classList.remove("active"); });
+        $(id).classList.add("active");
+        window.scrollTo(0, 0);
+      }
+
+      /* ---------- plans ---------- */
+      function renderTiers() {
+        var wrap = $("tiers");
+        wrap.innerHTML = "";
+        state.tiers.forEach(function (t) {
+          var b = document.createElement("div");
+          b.className = "tier" + (state.tier === t.key ? " selected" : "");
+          b.setAttribute("role", "radio");
+          b.setAttribute("tabindex", "0");
+          b.setAttribute("aria-checked", state.tier === t.key ? "true" : "false");
+          b.innerHTML =
+            (t.badge ? '<div class="tbadge"></div>' : "") +
+            '<div class="tname"></div>' +
+            '<div class="tprice">$' + t.price + '<span>/mo</span></div>' +
+            '<div class="ttag"></div>' +
+            "<ul>" + t.features.map(function (f) { return "<li></li>"; }).join("") + "</ul>";
+          if (t.badge) b.querySelector(".tbadge").textContent = t.badge;
+          b.querySelector(".tname").textContent = t.name;
+          b.querySelector(".ttag").textContent = t.tagline;
+          var lis = b.querySelectorAll("li");
+          t.features.forEach(function (f, i) { lis[i].textContent = f; });
+          b.addEventListener("click", function () { pickTier(t.key); });
+          b.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickTier(t.key); }
+          });
+          wrap.appendChild(b);
+        });
+      }
+      function pickTier(key) {
+        state.tier = key;
+        if (state.code && state.codeTier && state.codeTier !== key) {
+          state.code = "";
+          state.codeTier = null;
+          state.dealMessage = "";
+          $("code-input").value = "";
+          setCodeMsg("Code removed — it was for a different plan. Type it again to re-check, or continue without one.", "bad");
+        }
+        renderTiers();
+      }
+      function setCodeMsg(text, kind) {
+        var m = $("code-msg");
+        m.textContent = text || "";
+        m.className = "codemsg" + (kind ? " " + kind : "");
+      }
+      function loadTiers() {
+        fetch(API + "/api/public/tiers")
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            state.tiers = data.tiers || [];
+            if (!state.tiers.length) throw new Error("empty");
+            if (!state.tier) state.tier = state.tiers[0].key;
+            renderTiers();
+          })
+          .catch(function () {
+            $("tiers").innerHTML = '<p class="lede">Plans didn\'t load — check your connection and <a href="">refresh</a>, or come back in a minute.</p>';
+          });
+      }
+      $("code-apply").addEventListener("click", function () {
+        var code = $("code-input").value.trim().toUpperCase();
+        if (!code) { setCodeMsg("Type a code first — or just continue without one.", "bad"); return; }
+        setCodeMsg("Checking…", "");
+        fetch(API + "/api/public/validate-code", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code: code })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (data.ok) {
+              state.code = code;
+              state.codeTier = data.tier;
+              state.dealMessage = data.message;
+              state.tier = data.tier;
+              renderTiers();
+              setCodeMsg("✓ " + data.message, "good");
+            } else {
+              state.code = ""; state.codeTier = null; state.dealMessage = "";
+              setCodeMsg(data.message || "That code doesn't look right.", "bad");
+            }
+          })
+          .catch(function () { setCodeMsg("Couldn't check that code — try again in a moment.", "bad"); });
+      });
+      $("plan-continue").addEventListener("click", function () {
+        if (!state.tier) { setCodeMsg("Pick a plan above first.", "bad"); return; }
+        state.step = 0;
+        renderStep();
+        show("screen-step");
+      });
+
+      /* ---------- wizard ---------- */
+      function renderStep() {
+        var step = STEPS[state.step];
+        $("step-label").textContent = "Step " + (state.step + 1) + " of " + STEPS.length;
+        var dots = "";
+        for (var i = 0; i < STEPS.length; i++) {
+          dots += '<i class="' + (i === state.step ? "on" : i < state.step ? "done" : "") + '"></i>';
+        }
+        $("step-dots").innerHTML = dots;
+        $("step-title").textContent = step.title;
+        $("step-hint").textContent = step.hint;
+        $("step-err").textContent = "";
+        $("step-skip").hidden = !step.skippable;
+        $("step-next").textContent = state.step === STEPS.length - 1 ? "Send it in →" : "Continue →";
+        var wrap = $("step-fields");
+        wrap.innerHTML = "";
+        step.fields.forEach(function (f) {
+          var lab = document.createElement("label");
+          lab.setAttribute("for", "f-" + f.key);
+          lab.innerHTML = "";
+          lab.appendChild(document.createTextNode(f.label));
+          if (f.req) { var s = document.createElement("span"); s.className = "req"; s.textContent = " *"; lab.appendChild(s); }
+          wrap.appendChild(lab);
+          var input;
+          if (f.type === "textarea") {
+            input = document.createElement("textarea");
+          } else if (f.type === "file") {
+            input = document.createElement("input");
+            input.type = "file";
+            input.accept = "image/png,image/jpeg,image/webp,image/gif";
+            input.addEventListener("change", function () {
+              var file = input.files && input.files[0];
+              if (!file) { state.logoDataUrl = ""; return; }
+              if (file.size > 2 * 1024 * 1024) {
+                $("step-err").textContent = "That logo is over 2 MB — skip it for now and send it later.";
+                input.value = "";
+                return;
+              }
+              var reader = new FileReader();
+              reader.onload = function () { state.logoDataUrl = String(reader.result || ""); };
+              reader.readAsDataURL(file);
+            });
+          } else {
+            input = document.createElement("input");
+            input.type = f.type;
+          }
+          input.id = "f-" + f.key;
+          if (f.ph) input.placeholder = f.ph;
+          if (f.type !== "file") input.value = state.answers[f.key] || "";
+          wrap.appendChild(input);
+        });
+        var first = wrap.querySelector("input, textarea");
+        if (first) first.focus({ preventScroll: true });
+      }
+      function collectStep() {
+        var step = STEPS[state.step];
+        step.fields.forEach(function (f) {
+          if (f.type === "file") return;
+          var el = $("f-" + f.key);
+          if (el) state.answers[f.key] = el.value.trim();
+        });
+      }
+      function validateStep() {
+        var step = STEPS[state.step];
+        for (var i = 0; i < step.fields.length; i++) {
+          var f = step.fields[i];
+          if (!f.req) continue;
+          var v = state.answers[f.key] || "";
+          if (!v) return "That one needs an answer before we can set you up.";
+          if (f.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return "That email doesn't look right — check it and try again.";
+        }
+        return "";
+      }
+      $("step-back").addEventListener("click", function () {
+        collectStep();
+        if (state.step === 0) { show("screen-plan"); return; }
+        state.step--;
+        renderStep();
+      });
+      $("step-skip").addEventListener("click", function () {
+        collectStep();
+        advance();
+      });
+      $("step-next").addEventListener("click", function () {
+        collectStep();
+        var err = validateStep();
+        if (err) { $("step-err").textContent = err; return; }
+        advance();
+      });
+      function advance() {
+        if (state.step < STEPS.length - 1) {
+          state.step++;
+          renderStep();
+          return;
+        }
+        submit();
+      }
+      function submit() {
+        var btn = $("step-next");
+        btn.disabled = true;
+        btn.textContent = "Sending…";
+        var a = state.answers;
+        var payload = {
+          tier: state.tier,
+          code: state.code || "",
+          business: { name: a.bizName || "", address: a.bizAddress || "", contactEmail: a.contactEmail || "", logoDataUrl: state.logoDataUrl || "" },
+          owner: { name: a.ownerName || "", email: a.ownerEmail || "" },
+          web: { address: a.webAddress || "", email: a.bizEmail || "" },
+          rosterClients: a.rosterClients || "",
+          rateCard: a.rateCard || "",
+          schedule: a.schedule || ""
+        };
+        fetch(API + "/api/public/signup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        })
+          .then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); })
+          .then(function (out) {
+            btn.disabled = false;
+            btn.textContent = "Send it in →";
+            if (out.status === 201 && out.data.ok) {
+              $("done-title").textContent = "Welcome aboard, " + (a.bizName || "friend") + ".";
+              if (state.dealMessage) {
+                var d = $("done-deal");
+                d.hidden = false;
+                d.textContent = "Your deal: " + state.dealMessage;
+              }
+              show("screen-done");
+              return;
+            }
+            if (out.data && out.data.codeError) {
+              state.code = ""; state.codeTier = null; state.dealMessage = "";
+              $("code-input").value = "";
+              setCodeMsg(out.data.error, "bad");
+              show("screen-plan");
+              return;
+            }
+            $("step-err").textContent = (out.data && out.data.error) || "Something went wrong — try again in a moment.";
+          })
+          .catch(function () {
+            btn.disabled = false;
+            btn.textContent = "Send it in →";
+            $("step-err").textContent = "Couldn't reach us — check your connection and try again.";
+          });
+      }
+
+      loadTiers();
+    </script>
+  </body>
+</html>
