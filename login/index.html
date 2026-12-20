@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<title>Find Your Business — GigConductor</title>
-<meta name="description" content="Every GigConductor business has its own login. Pick your business to go to its own app and sign in there." />
+<title>Log In To Your Business — GigConductor</title>
+<meta name="description" content="Every GigConductor business has its own app at its own address. Enter the app address you were given at setup to go to your login." />
 <link rel="icon" href="/assets/gigconductor-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,12 +29,19 @@
 <main class="page">
 
   <div class="crumb"><a href="/">Home</a> · Login</div>
-  <h1>Find Your Business</h1>
-  <p class="lede">Every business has its own login — pick yours. Your copy is sealed and private, so there is no shared GigConductor login: picking your business takes you to its own app, where your own login works.</p>
+  <h1>Log In To Your Business</h1>
+  <p class="lede">Every business on GigConductor has its own app at its own address — the one you were given at setup. There is no shared GigConductor login, and no public list of businesses: your copy is sealed and private, by design.</p>
 
-  <div class="doors" id="biz-list" hidden></div>
-  <p class="note" id="biz-fallback">The business list isn’t loading right now. Open your business’s app the way you usually do — or ask whoever set you up for your link.</p>
-  <noscript><p class="note">This picker needs JavaScript to load the business list. Open your business’s app the way you usually do — or ask whoever set you up for your link.</p></noscript>
+  <form class="cform" id="app-form" novalidate>
+    <label>Your App Address
+      <input id="app-address" name="app-address" type="text" placeholder="yourbusiness.com/app" autocomplete="url" inputmode="url" autocapitalize="none" spellcheck="false" />
+    </label>
+    <button class="btn" type="submit">Go To My Login →</button>
+    <p class="cform-msg" id="addr-msg" role="alert"></p>
+  </form>
+  <noscript><p class="note">This button needs JavaScript. You can also type your app address straight into your browser’s address bar — it takes you to the same login.</p></noscript>
+
+  <p style="margin-top:28px">Lost your address? <a href="/support/">Need Help?</a> — send a message and a person will point you right, privately.</p>
 
   <div class="cta-row">
     <a class="btn ghost" href="/support/">Need Help?</a>
@@ -52,32 +59,38 @@
 </footer>
 
 <script>
+/*TEST:START*/
+function normalizeAppAddress(raw) {
+  var v = (raw == null ? '' : String(raw)).trim();
+  if (!v || /\s/.test(v)) return null;
+  var url;
+  if (/^https?:\/\//i.test(v)) {
+    url = v;
+  } else if (/^[a-z][a-z0-9+.-]*:/i.test(v)) {
+    return null; /* some other scheme — not a web address we will open */
+  } else {
+    url = 'https://' + v.replace(/^\/+/, '');
+  }
+  var host = url.replace(/^https?:\/\//i, '').split('/')[0].split(':')[0];
+  if (!host || host.indexOf('.') === -1) return null;
+  return url;
+}
+/*TEST:END*/
 (function () {
-  var list = document.getElementById('biz-list');
-  var fallback = document.getElementById('biz-fallback');
-  fetch('https://admin.gigconductor.com/api/public/businesses')
-    .then(function (r) { if (!r.ok) throw new Error('bad status'); return r.json(); })
-    .then(function (data) {
-      var items = Array.isArray(data) ? data : (data && (data.businesses || data.items)) || [];
-      var clean = items.filter(function (b) { return b && b.name && (b.url || b.appUrl || b.href); });
-      if (!clean.length) throw new Error('empty');
-      clean.forEach(function (b) {
-        var a = document.createElement('a');
-        a.className = 'door';
-        a.href = b.url || b.appUrl || b.href;
-        var h = document.createElement('h3');
-        h.textContent = b.name;
-        var s = document.createElement('span');
-        s.className = 'go';
-        s.textContent = 'Go To Your Login →';
-        a.appendChild(h);
-        a.appendChild(s);
-        list.appendChild(a);
-      });
-      fallback.hidden = true;
-      list.hidden = false;
-    })
-    .catch(function () { /* fallback line stays visible */ });
+  var form = document.getElementById('app-form');
+  var input = document.getElementById('app-address');
+  var msg = document.getElementById('addr-msg');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var target = normalizeAppAddress(input.value);
+    if (!target) {
+      msg.textContent = 'Enter the app address you were given at setup — it looks like yourbusiness.com/app.';
+      input.focus();
+      return;
+    }
+    msg.textContent = '';
+    window.location.href = target;
+  });
 })();
 </script>
 
