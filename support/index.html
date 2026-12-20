@@ -28,10 +28,10 @@
 <main class="page">
 
   <div class="crumb"><a href="/">Home</a> · Support</div>
-  <h1>Support, on your terms.</h1>
+  <h1>Support, On Your Terms.</h1>
   <p class="lede">Your copy is sealed — nobody at GigConductor can log into your system or see your data. Support is built around that, not despite it.</p>
 
-  <h2>Getting started</h2>
+  <h2>Getting Started</h2>
   <ul>
     <li><strong>Sign up and pick your tier</strong> — <a href="/pricing/">pricing is flat per business</a>, and a beta or founding code applies its deal at sign up.</li>
     <li><strong>Hand over the essentials</strong> — company info and logo, roster, clients, rate card and schedule, in whatever format you keep them. Cleaning them up is our job.</li>
@@ -39,21 +39,60 @@
     <li><strong>Go live</strong> — your copy opens with your real schedule already in it. Typical time from a completed handover: a few days.</li>
   </ul>
 
-  <h2>When you need help</h2>
+  <h2>When You Need Help</h2>
   <ul>
     <li><strong>Support snapshot</strong> — from inside your copy (owner/admin only), send a snapshot and see exactly what’s inside before it goes: company identity, license state, counts and settings. Never names, bookings, money or passwords.</li>
     <li><strong>Data export</strong> — export everything, at any time, in any license state. It’s your data.</li>
     <li><strong>Hands-on help</strong> — if a problem ever needs eyes inside, you create a temporary support login and delete it when we’re done. You hold the keys; we never do.</li>
-    <li><strong>Email</strong> — <a href="mailto:josh@gigconductor.com">josh@gigconductor.com</a>. A person answers. Ask for the sale packet there too — one page, everything in it.</li>
+    <li><strong>Message us</strong> — use the <a href="#message-us">form below</a>. A person answers, and replies go to the email you give us. Ask for the sale packet there too — one page, everything in it.</li>
   </ul>
 
-  <h2>The short answers</h2>
+  <h2>The Short Answers</h2>
   <ul>
     <li><strong>Who sees my money?</strong> Client payments run through your own Stripe to your bank. GigConductor never touches them.</li>
     <li><strong>Can my clients see what I pay my talent?</strong> Never — and talent never sees a client’s price. The wall is enforced by the system.</li>
     <li><strong>What if I stop paying?</strong> Grace first, then the copy locks, then suspends — and your data export works in every state. Data is never held hostage.</li>
     <li><strong>Is there an app?</strong> Your copy runs as a web app saved to the home screen today. The GigConductor store app — one app for every company — is in development and lands as a single move, with your same login.</li>
   </ul>
+
+
+  <h2 id="message-us">Message Us</h2>
+  <p>Questions, the sale packet, or anything else — send a message and a person will reply to the email you give us.</p>
+  <form class="cform" id="contact-form" novalidate>
+    <label>Your name<input name="name" required autocomplete="name" /></label>
+    <label>Your email<input name="email" type="email" required autocomplete="email" /></label>
+    <label>Business (optional)<input name="business" autocomplete="organization" /></label>
+    <label>Topic
+      <select name="topic">
+        <option value="general">General question</option>
+        <option value="sale-packet">Ask for the sale packet</option>
+        <option value="support">Support</option>
+        <option value="pilot">Pilot / pricing</option>
+      </select>
+    </label>
+    <label>Message<textarea name="message" rows="5" required></textarea></label>
+    <button class="btn" type="submit">Send Message</button>
+    <p class="cform-msg" id="contact-msg" role="status"></p>
+  </form>
+  <script>
+  document.getElementById('contact-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = e.target, msg = document.getElementById('contact-msg');
+    msg.textContent = 'Sending\u2026';
+    try {
+      const r = await fetch('https://admin.gigconductor.com/api/public/help-request', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(Object.fromEntries(new FormData(f).entries()))
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || 'Something went wrong.');
+      f.reset();
+      msg.textContent = 'Thanks \u2014 your message is in. We\u2019ll reply to the email you gave us.';
+    } catch (err) {
+      msg.textContent = (err.message || 'Something went wrong.') + ' Please try again in a bit.';
+    }
+  });
+  </script>
 
   <div class="cta-row">
     <a class="btn" href="/signup">Sign up</a>
@@ -66,7 +105,7 @@
   <span>
     <a href="/privacy-policy">Privacy Policy</a> &nbsp;·&nbsp;
     <a href="/terms">Terms</a> &nbsp;·&nbsp;
-    <a href="mailto:josh@gigconductor.com">josh@gigconductor.com</a>
+    <a href="/support/">Support</a>
   </span>
 </footer>
 

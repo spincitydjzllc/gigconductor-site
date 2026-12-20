@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="dark" />
     <meta name="description" content="Sign up for GigConductor — the booking system for businesses that run on talent. Pick a plan, then set up your company step by step." />
     <link rel="icon" href="/assets/gigconductor-icon.png" type="image/png" />
-    <title>Sign up — GigConductor</title>
+    <title>Sign Up — GigConductor</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -174,8 +174,8 @@
     <main id="app">
       <!-- ============ SCREEN: PLAN ============ -->
       <section class="screen active" id="screen-plan">
-        <div class="eyebrow">Sign up</div>
-        <h1>Run the whole show.</h1>
+        <div class="eyebrow">Sign Up</div>
+        <h1>Run The Whole Show.</h1>
         <p class="lede">One system for your roster, clients, bookings, check-ins, invoices and pay — in your own private copy, under your own name.</p>
         <p class="slogan">A booking system built on 30+ years of experience, so yours doesn&rsquo;t need any.</p>
 
@@ -217,15 +217,15 @@
       <!-- ============ SCREEN: DONE ============ -->
       <section class="screen" id="screen-done">
         <div class="eyebrow">You&rsquo;re in</div>
-        <h1 id="done-title">Welcome aboard.</h1>
+        <h1 id="done-title">Welcome Aboard.</h1>
         <p class="lede" id="done-deal" hidden></p>
         <p class="lede">Your signup is with the GigConductor team. We set up every business by hand — your branding, your people, your rates — so what happens next is personal, not automatic:</p>
         <div class="stages">
           <div class="stage"><b>1 · Handover</b><span>Anything you skipped, send it in whatever format you have it. Cleaning it up is our job.</span></div>
-          <div class="stage"><b>2 · We build your copy</b><span>Your own private system at your address, with your name and logo on it.</span></div>
+          <div class="stage"><b>2 · We Build Your Copy</b><span>Your own private system at your address, with your name and logo on it.</span></div>
           <div class="stage"><b>3 · Walkthrough</b><span>You check the loaded roster, clients and schedule, and we run one full booking together — offer to invoice.</span></div>
           <div class="stage"><b>4 · Training</b><span>One session for you, one short one for your managers. You hand logins to your talent in person.</span></div>
-          <div class="stage"><b>5 · Go live</b><span>Your copy opens with your real schedule already in it.</span></div>
+          <div class="stage"><b>5 · Go Live</b><span>Your copy opens with your real schedule already in it.</span></div>
         </div>
         <p class="slogan">Watch the email you gave us — a person replies, not a bot.</p>
       </section>
@@ -254,7 +254,7 @@
 
       var STEPS = [
         {
-          title: "Your business",
+          title: "Your Business",
           hint: "The basics — this is the name your clients and talent will see.",
           fields: [
             { key: "bizName", label: "Business name", req: true, type: "text", ph: "e.g. Silver Sound Entertainment" },
@@ -264,7 +264,7 @@
           ]
         },
         {
-          title: "The owner login",
+          title: "The Owner Login",
           hint: "One person gets full access — every part of the system, money included.",
           fields: [
             { key: "ownerName", label: "Owner's full name", req: true, type: "text", ph: "First and last name" },
@@ -272,7 +272,7 @@
           ]
         },
         {
-          title: "Your address + business email",
+          title: "Your Address + Business Email",
           hint: "Where your system will live, and the address your invoices and notifications come from. Not sure yet? Skip it — we'll sort it out together.",
           skippable: true,
           fields: [
@@ -281,7 +281,7 @@
           ]
         },
         {
-          title: "Your roster + clients",
+          title: "Your Roster + Clients",
           hint: "Paste them in any format — names, emails, phone numbers. A spreadsheet, a list, whatever you have. Or skip and send it later.",
           skippable: true,
           fields: [
@@ -289,7 +289,7 @@
           ]
         },
         {
-          title: "Your rate card",
+          title: "Your Rate Card",
           hint: "What you charge clients, what you pay your talent, any house-cut or commission rules. Plain words are fine — we turn it into settings.",
           skippable: true,
           fields: [
@@ -297,7 +297,7 @@
           ]
         },
         {
-          title: "Your upcoming schedule",
+          title: "Your Upcoming Schedule",
           hint: "Booked work coming up — dates, clients, who's on. It goes in before launch so your system opens with real work in it. Or skip and send it later.",
           skippable: true,
           fields: [
@@ -529,7 +529,7 @@
             btn.disabled = false;
             btn.textContent = "Send it in →";
             if (out.status === 201 && out.data.ok) {
-              $("done-title").textContent = "Welcome aboard, " + (a.bizName || "friend") + ".";
+              $("done-title").textContent = "Welcome Aboard, " + (a.bizName || "friend") + ".";
               if (state.dealMessage) {
                 var d = $("done-deal");
                 d.hidden = false;
