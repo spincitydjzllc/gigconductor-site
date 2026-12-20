@@ -29,6 +29,8 @@ img{max-width:100%}
 .site-header{
   display:flex;align-items:center;justify-content:space-between;gap:16px;
   padding:8px 22px;border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:60;
+  background:rgba(10,15,46,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
 .site-header .logo{flex:0 0 auto}
 .site-header .logo img{height:34px;width:auto;display:block}
@@ -110,23 +112,23 @@ img{max-width:100%}
 .home-main{
   flex:1;display:flex;flex-direction:column;justify-content:center;
   max-width:1060px;width:100%;margin:0 auto;
-  padding:8px 22px;gap:6px;
+  padding:6px 22px;gap:5px;
 }
 .home-hero{text-align:center}
 .home-hero h1{
-  font-size:clamp(28px,4.8vw,40px);font-weight:800;line-height:1.05;letter-spacing:-.01em;
+  font-size:clamp(26px,4.6vw,37px);font-weight:800;line-height:1.05;letter-spacing:-.01em;
 }
 .home-hero h1 .accent{
   background:linear-gradient(90deg,var(--cyan),var(--blue));
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .home-hero .slogan{
-  margin-top:2px;font-size:clamp(14.5px,2vw,18px);color:#fff;font-weight:600;
+  margin-top:2px;font-size:clamp(14px,1.9vw,17px);color:#fff;font-weight:600;
 }
 .home-hero .slogan em{color:var(--cyan);font-style:normal}
 .home-hero .tagline{
-  margin:4px auto 0;font-family:Poppins,sans-serif;font-weight:700;
-  font-size:clamp(19px,2.6vw,25px);color:#fff;letter-spacing:.01em;
+  margin:3px auto 0;font-family:Poppins,sans-serif;font-weight:700;
+  font-size:clamp(18px,2.4vw,23px);color:#fff;letter-spacing:.01em;
 }
 .home-hero .tagline em{color:var(--cyan);font-style:normal}
 .home-hero .proof{margin-top:2px;font-size:13px;color:var(--muted)}
@@ -154,14 +156,16 @@ img{max-width:100%}
 .home-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 
 @media (max-width:640px){
-  .site-header{padding:8px 14px}
-  .site-header .logo img{height:23px}
-  .site-nav{gap:11px;font-size:13px}
-  .site-nav .btn{display:none}
-  .site-nav .btn{padding:7px 13px;font-size:13.5px}
-  .home-main{padding:8px 14px;gap:6px}
-  .home-hero .hero-logo{height:92px;margin-bottom:2px;padding:4px 18px}
-  .home-tiers,.home-doors{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .site-header{padding:8px;gap:8px}
+  .site-header .logo{width:26px;overflow:hidden;flex:0 0 auto}
+  .site-header .logo img{height:22px}
+  .site-nav{gap:6px;font-size:11px}
+  .site-nav .btn{padding:5px 8px;font-size:11px}
+  .home-main{padding:6px 14px;gap:5px}
+  .home-hero .hero-logo{height:128px;margin-bottom:2px;padding:6px 22px}
+  .home-tiers{grid-template-columns:1fr;gap:6px}
+  .home-tier{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:6px 12px}
+  .home-doors{grid-template-columns:1fr 1fr 1fr;gap:8px}
   .home-tier,.home-door{padding:8px 10px}
   .home-tier .tprice{font-size:20px}
   .home-tier .tdesc{display:none}
@@ -172,9 +176,13 @@ img{max-width:100%}
 
 /* ---------- hero logo showcase ---------- */
 .home-hero .hero-logo{
-  display:block;margin:0 auto 4px;height:clamp(118px,16vh,146px);width:auto;
-  padding:8px 34px;
-  background:radial-gradient(ellipse 62% 60% at 50% 45%, rgba(34,211,238,.30), rgba(34,211,238,0) 72%);
+  display:block;margin:0 auto;height:clamp(140px,19vh,176px);width:auto;
+  padding:10px 42px;
+  background:radial-gradient(ellipse 62% 60% at 50% 45%, rgba(34,211,238,.32), rgba(34,211,238,0) 72%);
+}
+.home-hero .hero-wordmark{
+  font-family:Poppins,sans-serif;font-weight:700;color:#fff;
+  font-size:clamp(24px,3.2vw,32px);letter-spacing:.015em;line-height:1.1;margin-top:1px;
 }
 
 /* ---------- industry images ---------- */

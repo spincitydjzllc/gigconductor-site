@@ -1,8 +1,8 @@
 /* Pilot scarcity — the REAL count, read from the console's
    public tiers API (the same number the signup page shows).
    Renders into every [data-pilot-left] element on the page:
-   a full line ("Only 17 left"), or inline when the element
-   carries data-pilot-inline (" · Only 17 left"). If the API
+   a full line ("Only 17 Left"), or inline when the element
+   carries data-pilot-inline (" · Only 17 Left"). If the API
    can't be reached the elements stay hidden — no number at
    all beats a fake one. When Pilot is no longer on the menu
    (the cap is taken, or the offer is switched off), the
@@ -25,7 +25,7 @@
         var inline = el.hasAttribute("data-pilot-inline");
         if (pilot && typeof pilot.pilotRemaining === "number") {
           el.textContent =
-            (inline ? " · Only " : "Only ") + pilot.pilotRemaining + " left";
+            (inline ? " · Only " : "Only ") + pilot.pilotRemaining + " Left";
           el.hidden = false;
         } else if (!pilot) {
           el.textContent = inline ? " · Pilot closed" : "Pilot has closed";
