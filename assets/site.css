@@ -110,11 +110,11 @@ img{max-width:100%}
 .home-main{
   flex:1;display:flex;flex-direction:column;justify-content:center;
   max-width:1060px;width:100%;margin:0 auto;
-  padding:8px 22px;gap:8px;
+  padding:8px 22px;gap:6px;
 }
 .home-hero{text-align:center}
 .home-hero h1{
-  font-size:clamp(28px,4.8vw,42px);font-weight:800;line-height:1.05;letter-spacing:-.01em;
+  font-size:clamp(28px,4.8vw,40px);font-weight:800;line-height:1.05;letter-spacing:-.01em;
 }
 .home-hero h1 .accent{
   background:linear-gradient(90deg,var(--cyan),var(--blue));
@@ -125,14 +125,14 @@ img{max-width:100%}
 }
 .home-hero .slogan em{color:var(--cyan);font-style:normal}
 .home-hero .tagline{
-  margin:6px auto 0;font-family:Poppins,sans-serif;font-weight:700;
+  margin:4px auto 0;font-family:Poppins,sans-serif;font-weight:700;
   font-size:clamp(19px,2.6vw,25px);color:#fff;letter-spacing:.01em;
 }
 .home-hero .tagline em{color:var(--cyan);font-style:normal}
 .home-hero .proof{margin-top:2px;font-size:13px;color:var(--muted)}
 .home-hero .proof strong{color:#fff}
 .home-tiers{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
 }
 .home-tier{
   background:var(--panel);border:1px solid var(--line);border-radius:14px;
@@ -143,7 +143,7 @@ img{max-width:100%}
 .home-tier .tprice{font-family:'Poppins',sans-serif;font-size:24px;font-weight:800;line-height:1.15}
 .home-tier .tprice small{font-size:13px;color:var(--muted);font-weight:600}
 .home-tier .tdesc{font-size:13px;color:var(--muted)}
-.home-doors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.home-doors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .home-door{
   background:var(--panel);border:1px solid var(--line);border-radius:14px;
   padding:8px 12px;color:var(--text);display:block;
@@ -159,8 +159,8 @@ img{max-width:100%}
   .site-nav{gap:11px;font-size:13px}
   .site-nav .btn{display:none}
   .site-nav .btn{padding:7px 13px;font-size:13.5px}
-  .home-main{padding:8px 14px;gap:8px}
-  .home-hero .hero-logo{height:56px;margin-bottom:6px}
+  .home-main{padding:8px 14px;gap:6px}
+  .home-hero .hero-logo{height:92px;margin-bottom:2px;padding:4px 18px}
   .home-tiers,.home-doors{grid-template-columns:1fr 1fr 1fr;gap:8px}
   .home-tier,.home-door{padding:8px 10px}
   .home-tier .tprice{font-size:20px}
@@ -171,7 +171,11 @@ img{max-width:100%}
 }
 
 /* ---------- hero logo showcase ---------- */
-.home-hero .hero-logo{display:block;margin:0 auto 8px;height:clamp(68px,10.5vh,84px);width:auto}
+.home-hero .hero-logo{
+  display:block;margin:0 auto 4px;height:clamp(118px,16vh,146px);width:auto;
+  padding:8px 34px;
+  background:radial-gradient(ellipse 62% 60% at 50% 45%, rgba(34,211,238,.30), rgba(34,211,238,0) 72%);
+}
 
 /* ---------- industry images ---------- */
 .door.has-img{padding:0;overflow:hidden}
