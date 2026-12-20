@@ -114,7 +114,7 @@ img{max-width:100%}
 .home-main{
   flex:1;display:flex;flex-direction:column;justify-content:center;
   max-width:1060px;width:100%;margin:0 auto;
-  padding:6px 22px;gap:3px;
+  padding:6px 22px;gap:14px;
 }
 .home-hero{text-align:center}
 .home-hero h1{
@@ -125,11 +125,11 @@ img{max-width:100%}
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .home-hero .slogan{
-  margin-top:2px;font-size:clamp(14px,1.9vw,17px);color:#fff;font-weight:600;
+  margin-top:2px;font-size:clamp(13px,1.65vw,15px);color:#fff;font-weight:600;
 }
 .home-hero .slogan em{color:var(--cyan);font-style:normal}
 .home-hero .tagline{
-  margin:3px auto 0;font-family:Poppins,sans-serif;font-weight:700;
+  margin:1px auto 0;font-family:Poppins,sans-serif;font-weight:700;
   font-size:clamp(18px,2.4vw,23px);color:#fff;letter-spacing:.01em;
 }
 .home-hero .tagline em{color:var(--cyan);font-style:normal}
@@ -151,12 +151,11 @@ img{max-width:100%}
 .home-doors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .home-door{
   background:var(--panel);border:1px solid var(--line);border-radius:14px;
-  padding:8px 12px;color:var(--text);display:block;
+  padding:8px 12px;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
 .home-door:hover{text-decoration:none;border-color:var(--cyan);background:var(--panel2)}
 .home-door h3{font-size:16.5px;color:#fff}
-.home-door p{font-size:13.5px;color:var(--muted)}
-.home-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.home-door .door-arrow{color:var(--cyan);font-weight:700;font-size:17px;line-height:1}
 
 @media (max-width:640px){
   .site-header{padding:8px;gap:8px}
@@ -165,7 +164,7 @@ img{max-width:100%}
   .site-header .logo-word{display:none}
   .site-nav{gap:6px;font-size:11px}
   .site-nav .btn{padding:5px 8px;font-size:11px}
-  .home-main{padding:6px 14px;gap:3px}
+  .home-main{padding:6px 14px;gap:9px}
   .home-hero .hero-logo{height:128px;margin-bottom:2px;padding:6px 22px}
   .home-tiers{grid-template-columns:1fr;gap:6px}
   .home-tier{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:6px 12px}
@@ -173,7 +172,6 @@ img{max-width:100%}
   .home-tier,.home-door{padding:8px 10px}
   .home-tier .tprice{font-size:20px}
   .home-tier .tdesc{display:none}
-  .home-door p{display:none}
   .home-door h3{font-size:14px}
   .site-footer{padding:8px 14px;font-size:12.5px}
 }
