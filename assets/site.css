@@ -124,10 +124,11 @@ img{max-width:100%}
   margin-top:2px;font-size:clamp(14.5px,2vw,18px);color:#fff;font-weight:600;
 }
 .home-hero .slogan em{color:var(--cyan);font-style:normal}
-.home-hero .what{
-  margin:4px auto 0;max-width:640px;color:var(--muted);
-  font-size:clamp(14px,1.7vw,15.5px);
+.home-hero .tagline{
+  margin:6px auto 0;font-family:Poppins,sans-serif;font-weight:700;
+  font-size:clamp(19px,2.6vw,25px);color:#fff;letter-spacing:.01em;
 }
+.home-hero .tagline em{color:var(--cyan);font-style:normal}
 .home-hero .proof{margin-top:2px;font-size:13px;color:var(--muted)}
 .home-hero .proof strong{color:#fff}
 .home-tiers{
@@ -175,6 +176,8 @@ img{max-width:100%}
 /* ---------- industry images ---------- */
 .door.has-img{padding:0;overflow:hidden}
 .door-img{display:block;width:100%;height:120px;object-fit:cover}
+.door-brand{display:flex;align-items:center;justify-content:center;width:100%;height:120px;background:linear-gradient(135deg,var(--navy2),#1d2a7d)}
+.door-brand img{display:block;height:94px;width:auto}
 .door-body{padding:14px 18px 18px}
 .ind-banner{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:16px;border:1px solid var(--line);margin:18px 0 4px}
 

@@ -25,3 +25,4 @@ saved as WebP for this site.
 | martial-arts.webp | https://www.pexels.com/photo/girl-sport-motion-window-7045579/ | RDNE Stock project |
 | music-instructors.webp | https://www.pexels.com/photo/woman-showing-the-cords-to-a-boy-8520499/ | Yan Krukau |
 | motivational-speakers.webp | https://www.pexels.com/photo/man-speaking-on-stage-during-conference-29708267/ | Matheus Bertelli |
+| photography-videography.webp | https://www.pexels.com/photo/photograph-of-men-filming-a-music-video-6621409/ | Kyle Loftus |
