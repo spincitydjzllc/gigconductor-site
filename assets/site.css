@@ -83,6 +83,8 @@ img{max-width:100%}
   border-radius:999px;padding:2px 9px;vertical-align:middle;margin-left:8px;
 }
 .tag.now{background:var(--cyan)}
+.pilot-left{color:var(--gold);font-weight:700;font-size:14px;margin:2px 0 10px}
+.pilot-inline{color:var(--gold)}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 
 /* ---------- pricing ---------- */

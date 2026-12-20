@@ -90,6 +90,7 @@
       .tier .tprice { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 27px; margin: 2px 0 0; }
       .tier .tprice span { font-size: 14px; font-weight: 600; color: var(--ink-mute); }
       .tier .ttag { color: var(--ink-soft); font-size: 13.5px; margin: 2px 0 8px; }
+      .tier .tleft { color: var(--gold); font-size: 13px; font-weight: 700; margin: 0 0 8px; }
       .tier ul { margin: 0; padding-left: 17px; color: var(--ink-soft); font-size: 13.5px; line-height: 1.55; }
       .flat { color: var(--ink-mute); font-size: 13.5px; margin-top: 2px; }
       .coderow { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
@@ -327,8 +328,13 @@
             '<div class="tname"></div>' +
             '<div class="tprice">$' + t.price + '<span>/mo</span></div>' +
             '<div class="ttag"></div>' +
+            (typeof t.pilotRemaining === "number" ? '<div class="tleft"></div>' : "") +
             "<ul>" + t.features.map(function (f) { return "<li></li>"; }).join("") + "</ul>";
           if (t.badge) b.querySelector(".tbadge").textContent = t.badge;
+          if (typeof t.pilotRemaining === "number") {
+            b.querySelector(".tleft").textContent =
+              "Only " + t.pilotRemaining + " left — when they're gone, Pilot closes.";
+          }
           b.querySelector(".tname").textContent = t.name;
           b.querySelector(".ttag").textContent = t.tagline;
           var lis = b.querySelectorAll("li");
