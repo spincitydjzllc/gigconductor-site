@@ -165,6 +165,7 @@ img{max-width:100%}
   .site-nav{gap:6px;font-size:11px}
   .site-nav .btn{padding:5px 8px;font-size:11px}
   .home-main{padding:6px 14px;gap:9px}
+  .home-hero .tagline-stack span,.home-hero .tagline-stack em{display:block}
   .home-hero .hero-logo{height:128px;margin-bottom:2px;padding:6px 22px}
   .home-tiers{grid-template-columns:1fr;gap:6px}
   .home-tier{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:6px 12px}
