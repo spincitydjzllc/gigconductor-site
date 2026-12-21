@@ -268,7 +268,8 @@
           hint: "One person gets full access — every part of the system, money included.",
           fields: [
             { key: "ownerName", label: "Owner's full name", req: true, type: "text", ph: "First and last name" },
-            { key: "ownerEmail", label: "Owner's email", req: true, type: "email", ph: "This becomes the sign-in" }
+            { key: "ownerEmail", label: "Owner's email", req: true, type: "email", ph: "This becomes the sign-in" },
+            { key: "ownerPhone", label: "Phone", req: true, type: "tel", ph: "Best number to reach you" }
           ]
         },
         {
@@ -477,6 +478,7 @@
           var v = state.answers[f.key] || "";
           if (!v) return "That one needs an answer before we can set you up.";
           if (f.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return "That email doesn't look right — check it and try again.";
+          if (f.type === "tel" && v.replace(/\D/g, "").length < 7) return "That phone number doesn't look right — check it and try again.";
         }
         return "";
       }
@@ -513,7 +515,8 @@
           tier: state.tier,
           code: state.code || "",
           business: { name: a.bizName || "", address: a.bizAddress || "", contactEmail: a.contactEmail || "", logoDataUrl: state.logoDataUrl || "" },
-          owner: { name: a.ownerName || "", email: a.ownerEmail || "" },
+          owner: { name: a.ownerName || "", email: a.ownerEmail || "", phone: a.ownerPhone || "" },
+          ownerPhone: a.ownerPhone || "",
           web: { address: a.webAddress || "", email: a.bizEmail || "" },
           rosterClients: a.rosterClients || "",
           rateCard: a.rateCard || "",
