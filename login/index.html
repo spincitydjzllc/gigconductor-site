@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <title>Log In To Your Business — GigConductor</title>
-<meta name="description" content="Every GigConductor business has its own app at its own address. Enter the app address you were given at setup to go to your login." />
+<meta name="description" content="Every GigConductor business has its own sign-in name and its own sealed copy. Enter the sign-in name you were given at setup to go to your login." />
 <link rel="icon" href="/assets/gigconductor-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,18 +30,18 @@
 
   <div class="crumb"><a href="/">Home</a> · Login</div>
   <h1>Log In To Your Business</h1>
-  <p class="lede">Every business on GigConductor has its own app at its own address — the one you were given at setup. There is no shared GigConductor login, and no public list of businesses: your copy is sealed and private, by design.</p>
+  <p class="lede">Every business on GigConductor has its own sign-in name and its own sealed copy. There is no shared GigConductor login, and no public list of businesses: your sign-in name is the one you were given at setup, and it takes you straight to your own login.</p>
 
-  <form class="cform" id="app-form" novalidate>
-    <label>Your App Address
-      <input id="app-address" name="app-address" type="text" placeholder="yourbusiness.com/app" autocomplete="url" inputmode="url" autocapitalize="none" spellcheck="false" />
+  <form class="cform" id="signin-form" novalidate>
+    <label>Your Sign-In Name
+      <input id="signin-name" name="signin-name" type="text" placeholder="yourbusiness" autocomplete="off" autocapitalize="none" spellcheck="false" />
     </label>
-    <button class="btn" type="submit">Go To My Login →</button>
-    <p class="cform-msg" id="addr-msg" role="alert"></p>
+    <button class="btn" id="signin-btn" type="submit">Go To My Login →</button>
+    <p class="cform-msg" id="signin-msg" role="alert"></p>
   </form>
-  <noscript><p class="note">This button needs JavaScript. You can also type your app address straight into your browser’s address bar — it takes you to the same login.</p></noscript>
+  <noscript><p class="note">This button needs JavaScript. If it is not working for you, send a message from the Support page and a person will point you to your login.</p></noscript>
 
-  <p style="margin-top:28px">Lost your address? <a href="/support/">Need Help?</a> — send a message and a person will point you right, privately.</p>
+  <p style="margin-top:28px">Lost your name? <a href="/support/">Need Help?</a> — send a message and a person will point you right, privately.</p>
 
   <div class="cta-row">
     <a class="btn ghost" href="/support/">Need Help?</a>
@@ -59,37 +59,43 @@
 </footer>
 
 <script>
+var RESOLVE_API = "https://admin.gigconductor.com/api/public/resolve";
+var MISS_LINE = "That sign-in name doesn't match a business we can find. Check the name you were given at setup — or tap Need Help? and a person will point you right.";
+var HINT_LINE = "Enter the sign-in name you were given at setup — it is one word, like yourbusiness.";
 /*TEST:START*/
-function normalizeAppAddress(raw) {
-  var v = (raw == null ? '' : String(raw)).trim();
-  if (!v || /\s/.test(v)) return null;
-  var url;
-  if (/^https?:\/\//i.test(v)) {
-    url = v;
-  } else if (/^[a-z][a-z0-9+.-]*:/i.test(v)) {
-    return null; /* some other scheme — not a web address we will open */
-  } else {
-    url = 'https://' + v.replace(/^\/+/, '');
-  }
-  var host = url.replace(/^https?:\/\//i, '').split('/')[0].split(':')[0];
-  if (!host || host.indexOf('.') === -1) return null;
-  return url;
+function normalizeSignInName(raw) {
+  return (raw == null ? "" : String(raw)).trim().toLowerCase().replace(/\s+/g, "");
 }
 /*TEST:END*/
 (function () {
-  var form = document.getElementById('app-form');
-  var input = document.getElementById('app-address');
-  var msg = document.getElementById('addr-msg');
-  form.addEventListener('submit', function (e) {
+  var form = document.getElementById("signin-form");
+  var input = document.getElementById("signin-name");
+  var btn = document.getElementById("signin-btn");
+  var msg = document.getElementById("signin-msg");
+  form.addEventListener("submit", function (e) {
     e.preventDefault();
-    var target = normalizeAppAddress(input.value);
-    if (!target) {
-      msg.textContent = 'Enter the app address you were given at setup — it looks like yourbusiness.com/app.';
+    var name = normalizeSignInName(input.value);
+    if (!name) {
+      msg.textContent = HINT_LINE;
       input.focus();
       return;
     }
-    msg.textContent = '';
-    window.location.href = target;
+    msg.textContent = "";
+    btn.disabled = true;
+    fetch(RESOLVE_API + "?name=" + encodeURIComponent(name))
+      .then(function (r) {
+        if (!r.ok) throw new Error("miss");
+        return r.json();
+      })
+      .then(function (data) {
+        if (!data || !data.url) throw new Error("miss");
+        window.location.href = data.url;
+      })
+      .catch(function () {
+        btn.disabled = false;
+        msg.textContent = MISS_LINE;
+        input.focus();
+      });
   });
 })();
 </script>
