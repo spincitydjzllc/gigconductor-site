@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T12:42:09.181Z",
+  "generatedAt": "2026-12-21T12:42:52.671Z",
   "source": "Built from the live pages of this repo (features/, industries/) + tools/help-bot-answers.json. Prices/Pilot count come from the console tiers API at runtime.",
   "tagline": "You Build The Business. We Conduct The Rest.",
   "fallbackTiers": [
@@ -660,6 +660,25 @@
         {
           "href": "/pricing/",
           "label": "See Pricing"
+        }
+      ]
+    },
+    {
+      "id": "texting",
+      "handoff": false,
+      "patterns": [
+        "text messag",
+        "texting",
+        "sms",
+        "send texts",
+        "text alerts",
+        "text.*(crew|team|staff|talent)"
+      ],
+      "answer": "Texting runs through your own provider, connected to your copy — messages go out under your business’s name, not ours. Inside the system, your crew gets app notifications and email, including automatic check-in reminders.",
+      "links": [
+        {
+          "href": "/features/check-ins/",
+          "label": "Check-ins"
         }
       ]
     },
