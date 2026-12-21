@@ -47,36 +47,37 @@
       p { margin: 0; }
       .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
-      /* ---------- header ---------- */
-      header {
-        position: sticky; top: 0; z-index: 20;
-        background: rgba(10, 14, 61, 0.92);
-        backdrop-filter: blur(10px);
-        border-bottom: 1px solid var(--line);
+      /* ---------- header (site standard) ---------- */
+      .site-header {
+        --text: #eaf2ff;
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 8px 22px; border-bottom: 1px solid var(--line);
+        position: sticky; top: 0; z-index: 60;
+        background: rgba(10, 15, 46, .94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
       }
-      .bar {
-        max-width: 1080px; margin: 0 auto; padding: 10px 20px;
-        display: flex; align-items: center; gap: 20px;
+      .site-header .logo { flex: 0 0 auto; display: flex; align-items: center; gap: 9px; text-decoration: none; }
+      .site-header .logo-fig { height: 34px; width: auto; display: block; }
+      .site-header .logo-word { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 19px; line-height: 1; color: #fff; letter-spacing: .01em; white-space: nowrap; }
+      .wm-gig { color: #0094FD; }
+      .wm-cond { color: #22D3EE; }
+      .site-nav { display: flex; align-items: center; gap: 20px; font-size: 15px; font-weight: 600; white-space: nowrap; }
+      .site-nav a { color: var(--text); text-decoration: none; }
+      .site-nav a:hover { color: var(--cyan); text-decoration: none; }
+      .site-header .btn {
+        display: inline-block; background: linear-gradient(135deg, var(--cyan), var(--blue));
+        color: #04122b !important; font-weight: 700; border-radius: 999px;
+        padding: 9px 18px; font-size: 15px; border: 0; cursor: pointer; text-decoration: none;
       }
-      .bar .brand { display: flex; align-items: center; min-height: 44px; }
-      .bar .brand img { width: min(218px, 47vw); height: auto; }
-      .bar nav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
-      .bar nav a {
-        color: var(--ink-soft); text-decoration: none; font-weight: 500; font-size: 15px;
-        padding: 8px 10px; border-radius: 8px; min-height: 36px; display: inline-flex; align-items: center;
+      .site-header .btn:hover { text-decoration: none; filter: brightness(1.08); }
+      .site-header .btn.ghost { background: transparent; color: var(--text) !important; border: 1px solid var(--line); }
+      @media (max-width: 640px) {
+        .site-header { padding: 8px; gap: 8px; }
+        .site-header .logo { gap: 0; }
+        .site-header .logo-fig { height: 26px; }
+        .site-header .logo-word { display: none; }
+        .site-nav { gap: 6px; font-size: 11px; }
+        .site-nav .btn { padding: 5px 8px; font-size: 11px; }
       }
-      .bar nav a:hover { color: #fff; background: var(--card-strong); }
-      .btn {
-        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-        min-height: 44px; padding: 10px 20px; border-radius: 999px;
-        font-family: "Poppins", sans-serif; font-weight: 700; font-size: 15px;
-        text-decoration: none; border: 0; cursor: pointer; white-space: nowrap;
-      }
-      .btn-primary { background: var(--cyan); color: #06121f; }
-      .btn-primary:hover { background: #4de0f5; }
-      .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
-      .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
-      .bar .btn { padding: 8px 16px; min-height: 40px; }
 
       /* ---------- hero ---------- */
       .hero { text-align: center; padding: 44px 20px 8px; }
@@ -383,22 +384,16 @@
     </style>
   </head>
   <body>
-    <header>
-      <div class="bar">
-        <a class="brand" href="/" aria-label="GigConductor — home">
-          <img src="/assets/gigconductor-logo-header.png" alt="GigConductor" width="2561" height="547" />
-        </a>
-        <nav aria-label="Page">
-          <a href="/#how">How it runs</a>
-          <a href="/#platform">Platform</a>
-          <a href="/#proof">Built &amp; proven</a>
-          <a href="/#built">What&rsquo;s built</a>
-          <a href="/#pricing">Pricing</a>
-          <a href="/#packet">Sale packet</a>
-          <a href="/#brand-kit">Brand kit</a>
-        </nav>
-        <a class="btn btn-primary" href="/signup">Join The Pilot</a>
-      </div>
+    <header class="site-header">
+      <a class="logo" href="/" aria-label="GigConductor home"><img class="logo-fig" src="/assets/gigconductor-figure.png" alt="" width="814" height="465" /><span class="logo-word" aria-hidden="true"><span class="wm-gig">Gig</span><span class="wm-cond">Conductor</span></span></a>
+      <nav class="site-nav">
+        <a href="/industries/">Industries</a>
+        <a href="/features/">Features</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/support/">Support</a>
+        <a class="btn ghost" href="/login">Login</a>
+        <a class="btn" href="/signup">Sign Up</a>
+      </nav>
     </header>
 
     <main>
