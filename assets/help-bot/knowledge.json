@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T01:16:00.494Z",
+  "generatedAt": "2026-12-21T12:42:09.181Z",
   "source": "Built from the live pages of this repo (features/, industries/) + tools/help-bot-answers.json. Prices/Pilot count come from the console tiers API at runtime.",
   "tagline": "You Build The Business. We Conduct The Rest.",
   "fallbackTiers": [
@@ -172,7 +172,7 @@
     "competitor": "I can only tell you about GigConductor — I don’t make claims about other products. What I can do is walk you through what GigConductor does today, and the Pricing page has the full picture.",
     "email": "I don’t have an email address to give out, and the site doesn’t publish one. The fastest way to reach a person is the message form — leave your name and email and it goes straight to the team. I can open it right here.",
     "fallback": "I don’t have that one — I only answer from what’s on this website, and I’d rather say so than guess. I can help with Pricing, Features, Industries, Signing Up or Logging In — or I can pass your question to a person.",
-    "humanDeal": "That’s one for Josh — leave your name and email and it goes straight to him.",
+    "humanDeal": "That’s one for Admin — leave your name and email and it goes straight to the GigConductor team.",
     "operatorData": "I can’t see any business’s account, bookings or pay — every GigConductor copy is sealed, and I only know what’s on this public website. If you need your own copy, the Log In page takes the sign-in name you were given at setup and doors you to its login. Or I can pass a message to a person."
   },
   "intents": [
@@ -212,7 +212,7 @@
       "handoff": true,
       "id": "discount",
       "patterns": [
-        "discount",
+        "^(?!.*(annual|yearly|annually)).*discount",
         "can you do \\$?\\d+",
         "do \\$\\d+ for",
         "cheaper",
@@ -395,7 +395,7 @@
       "roadmap": true
     },
     {
-      "answer": "Departments & umbrella reporting are marked “Rolling Out” on the Pricing page — on their way, not something I’d sell you as fully live today. Multi-brand and unlimited talent are live on Deluxe now.",
+      "answer": "Departments & umbrella reporting are Deluxe-tier features on the way — testable end of April 2027 — not something we’d sell you as live today. Multi-brand and unlimited talent are live on Deluxe now.",
       "id": "roadmap-departments",
       "links": [
         {
@@ -575,6 +575,95 @@
       ]
     },
     {
+      "id": "annual-billing",
+      "handoff": false,
+      "patterns": [
+        "annual",
+        "yearly",
+        "annually",
+        "pay (up front|upfront)",
+        "two months off"
+      ],
+      "answer": "Yes — paying yearly takes two months off: you pay for ten months and get twelve. Standard is $1,490 a year, Deluxe is $2,490 a year, and Pilot is $790 a year. It’s still one flat price per business, never per seat.",
+      "links": [
+        {
+          "href": "/pricing/",
+          "label": "See Pricing"
+        }
+      ]
+    },
+    {
+      "id": "cancel",
+      "handoff": false,
+      "patterns": [
+        "cancel",
+        "end (my|the) (subscription|account)",
+        "close my account"
+      ],
+      "answer": "Yes — cancel anytime. Your copy keeps running until the end of the period you’ve paid for, then it closes. There are no partial-period refunds, and you can export your data at any point. When the period ends, your copy stops taking new bookings, but you can still sign in, view everything, and export your data — it’s yours, never held hostage. We keep it for 12 months in case you return; after that it’s deleted, and you can ask us to delete it sooner.",
+      "links": [
+        {
+          "href": "/support/",
+          "label": "Support"
+        }
+      ]
+    },
+    {
+      "id": "per-seat",
+      "handoff": false,
+      "patterns": [
+        "per seat",
+        "per user",
+        "per person",
+        "per head"
+      ],
+      "answer": "Pricing is flat per business, never per seat — one price covers the whole business, however many people you run through it. Annual billing takes two months off.",
+      "links": [
+        {
+          "href": "/pricing/",
+          "label": "See Pricing"
+        }
+      ]
+    },
+    {
+      "id": "manager-logins",
+      "handoff": false,
+      "patterns": [
+        "manager login",
+        "manager account",
+        "how many managers",
+        "managers can i",
+        "sub-?login",
+        "extra logins",
+        "additional logins"
+      ],
+      "answer": "Standard includes up to 3 manager logins. Deluxe and Pilot include unlimited manager logins.",
+      "links": [
+        {
+          "href": "/pricing/",
+          "label": "See Pricing"
+        }
+      ]
+    },
+    {
+      "id": "free-trial",
+      "handoff": false,
+      "patterns": [
+        "free trial",
+        "trial",
+        "try (it|gigconductor) free",
+        "free demo",
+        "demo account"
+      ],
+      "answer": "There’s no free trial — the Pilot founding offer is the way in: $79/mo for the full Deluxe feature set, grandfathered for life while the 20 spots last.",
+      "links": [
+        {
+          "href": "/pricing/",
+          "label": "See Pricing"
+        }
+      ]
+    },
+    {
       "answer": "The short answers, straight from the site: pricing is flat per business, never per seat. Annual billing takes two months off. If a business stops paying, it’s grace first, then the copy locks, then suspends — and the data export works in every state. Your data is never held hostage. And client payments run through your own Stripe to your bank; GigConductor never touches them.",
       "id": "money-short-answers",
       "links": [
@@ -589,15 +678,11 @@
       ],
       "patterns": [
         "stop paying",
-        "cancel",
-        "what if i (leave|quit)",
         "export (my )?data",
         "held hostage",
-        "annual",
-        "yearly",
-        "per seat",
-        "per user",
-        "per person.*(charge|cost)"
+        "don'?t pay",
+        "miss(ed)? (a )?payment",
+        "payment fails"
       ]
     },
     {
@@ -814,7 +899,11 @@
       "pet grooming",
       "dog grooming",
       "pet sitting business",
-      "pet sitters"
+      "pet sitters",
+      "dog walking",
+      "dog walkers",
+      "dog walker",
+      "pet sitting"
     ],
     "photography & videography": [
       "photography",

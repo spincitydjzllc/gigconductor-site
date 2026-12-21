@@ -78,7 +78,7 @@
       lines.push(
         "• Deluxe — " +
           money(deluxe.price) +
-          "/mo: unlimited talent, multi-brand, Your Brand Color — and departments & umbrella reporting, which are rolling out."
+          "/mo: unlimited talent, multi-brand, Your Brand Color. Departments & umbrella reporting are Deluxe-tier features on the way — testable end of April 2027, not live today."
       );
     lines.push("Annual billing takes two months off. The Pricing page has the full lists.");
     return lines.join("\n");
