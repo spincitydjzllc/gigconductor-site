@@ -36,6 +36,8 @@ img{max-width:100%}
 .site-header .logo:hover{text-decoration:none}
 .site-header .logo-fig{height:34px;width:auto;display:block}
 .site-header .logo-word{font-family:'Poppins',sans-serif;font-weight:700;font-size:19px;line-height:1;color:#fff;letter-spacing:.01em;white-space:nowrap}
+.wm-gig{color:#0094FD}
+.wm-cond{color:#22D3EE}
 .site-nav{display:flex;align-items:center;gap:20px;font-size:15px;font-weight:600;white-space:nowrap}
 .site-nav a{color:var(--text)}
 .site-nav a:hover{color:var(--cyan);text-decoration:none}
