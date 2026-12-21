@@ -12,7 +12,7 @@
  *    response passed in as ctx.tiers; the knowledge fallback prices are
  *    used only when the API is unreachable, and the fallback never states
  *    a Pilot remaining count.
- *  - Refusal intents (email, operator data, discounts/deals, setup fee,
+ *  - Refusal intents (email, operator data, discounts/deals,
  *    competitors) are checked before all informational intents.
  */
 (function (root, factory) {
