@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T12:42:52.671Z",
+  "generatedAt": "2026-12-21T12:46:32.566Z",
   "source": "Built from the live pages of this repo (features/, industries/) + tools/help-bot-answers.json. Prices/Pilot count come from the console tiers API at runtime.",
   "tagline": "You Build The Business. We Conduct The Rest.",
   "fallbackTiers": [
@@ -521,6 +521,39 @@
         "my stripe",
         "white ?label",
         "my brand(ing)? (on|in)"
+      ]
+    },
+    {
+      "id": "call-out",
+      "handoff": false,
+      "patterns": [
+        "call(s|ed|ing)? out",
+        "call(s|ed)? in sick",
+        "out sick",
+        "can'?t make it",
+        "cannot make it",
+        "won'?t make it",
+        "not (gonna|going to) make it",
+        "no[- ]?show",
+        "didn'?t show (up)?",
+        "someone cancels",
+        "cancels on (me|us)",
+        "cancel(s|led)? on (me|us)",
+        "last[- ]minute cancel",
+        "fill (the |a |that |this )?(spot|shift|slot|vacanc)",
+        "cover for (him|her|them|me|us)",
+        "dropped out",
+        "backed out",
+        "bailed",
+        "find (a |someone to )?replacement",
+        "replacement for"
+      ],
+      "answer": "When someone calls out, the open spot goes to you and/or your client’s priority list for that job — first to accept gets it, or you hand-pick. A fully automatic cascade that works down the list for you is in the spring build, testable end of April 2027.",
+      "links": [
+        {
+          "href": "/features/priority-lists/",
+          "label": "Priority Lists"
+        }
       ]
     },
     {
