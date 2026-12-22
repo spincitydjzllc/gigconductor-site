@@ -10,6 +10,10 @@
 <meta property="og:description" content="The booking system for businesses that book talent and crews. One app, sealed copies, your own Stripe and branding. Proven live every week by a working crew-booking business." />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://gigconductor.com/assets/gigconductor-icon.png" />
+<meta property="og:video" content="https://gigconductor.com/assets/gigconductor-demo.mp4" />
+<meta property="og:video:type" content="video/mp4" />
+<meta property="og:video:width" content="1920" />
+<meta property="og:video:height" content="1080" />
 <link rel="icon" href="/assets/gigconductor-icon.png" />
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
@@ -41,6 +45,7 @@
       <h1>Run The <span class="accent">Whole Show.</span></h1>
       <p class="slogan">A booking system built on <em>30+ years of experience</em>, so yours doesn’t need any.</p>
       <p class="tagline tagline-stack"><span>You Build The Business.</span> <em>We Conduct The Rest.</em></p>
+      <p class="demo-cta"><button class="btn demo-open" type="button" data-demo-open aria-haspopup="dialog"><svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true" focusable="false"><path d="M1 1.4v11.2c0 .9 1 1.5 1.8 1L12.4 8a1.15 1.15 0 0 0 0-2L2.8.4C2-.1 1 .5 1 1.4Z" fill="currentColor"/></svg>Watch The Demo</button></p>
     </section>
 
     <section class="home-tiers" aria-label="Pricing at a glance">
@@ -88,6 +93,15 @@
   </footer>
 
 </div>
+
+<div class="demo-overlay" id="demoOverlay" hidden role="dialog" aria-modal="true" aria-label="GigConductor Demo Video">
+  <div class="demo-frame">
+    <button class="demo-close" type="button" data-demo-close aria-label="Close Video">&times;</button>
+    <video id="demoVideo" controls playsinline preload="none" poster="/assets/gigconductor-demo-poster.jpg" src="/assets/gigconductor-demo.mp4"></video>
+  </div>
+</div>
+
 <script src="/assets/pilot-left.js" defer></script>
+<script src="/assets/demo.js" defer></script>
 </body>
 </html>
