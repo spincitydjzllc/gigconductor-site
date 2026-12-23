@@ -227,7 +227,62 @@ img{max-width:100%}
 .door-brand{display:flex;align-items:center;justify-content:center;width:100%;height:120px;background:linear-gradient(135deg,var(--navy2),#1d2a7d)}
 .door-brand img{display:block;height:94px;width:auto}
 .door-body{padding:14px 18px 18px}
-.ind-banner{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:16px;border:1px solid var(--line);margin:18px 0 4px}
+.ind-banner{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;border-radius:16px;border:1px solid var(--line);margin:18px 0 4px}
+
+/* ---------- industry detail pages: one screen, no scroll ----------
+   The hero photo is scaled down and the vertical rhythm tightened so the
+   whole page (through the CTA row) fits a single screen. (Josh, Dec 23, 2026) */
+.page.ind{padding:22px 22px 26px}
+.ind .crumb{margin-bottom:9px}
+.ind .lede{max-width:880px;margin-top:8px}
+.ind h2{margin:18px 0 8px}
+.ind ul{margin:6px 0 6px 20px}
+.ind li{margin:4px 0}
+.ind p{margin:8px 0}
+.ind .note{margin:12px 0;padding:12px 14px}
+.ind .cta-row{margin-top:16px}
+.ind .ind-banner{width:min(100%,660px);aspect-ratio:11/3;margin:12px auto 2px}
+@media (max-width:640px){
+  .page.ind{padding:12px 14px 16px}
+  .ind .crumb{margin-bottom:5px}
+  .ind .lede{font-size:14.5px;line-height:1.42;margin-top:6px}
+  .ind h2{font-size:18px;margin:11px 0 5px}
+  .ind ul,.ind p{font-size:14.5px;line-height:1.42}
+  .ind ul{margin:5px 0 5px 18px}
+  .ind li{margin:3px 0}
+  .ind p{margin:6px 0}
+  .ind .note{font-size:13px;line-height:1.38;padding:7px 10px;margin:8px 0}
+  .ind .cta-row{margin-top:10px}
+  .ind .btn{padding-top:7px;padding-bottom:7px}
+  .ind .ind-banner{width:100%;aspect-ratio:5.5/1;margin:8px auto 0}
+  .indp .site-header{padding-top:5px;padding-bottom:5px}
+  .indp .site-header .logo-fig{height:22px}
+  .indp .site-footer{padding-top:5px;padding-bottom:5px}
+}
+
+/* ---------- industries: full taxonomy list + search ---------- */
+.tax-search{margin:14px 0 4px}
+.tax-search input{
+  width:100%;max-width:560px;background:var(--panel);border:1px solid var(--line);
+  border-radius:999px;color:var(--text);padding:12px 18px;font:inherit;font-size:16px;
+}
+.tax-search input::placeholder{color:var(--muted)}
+.tax-search input:focus{outline:none;border-color:var(--cyan)}
+.tax-grid{margin-top:16px}
+.tax-cat{cursor:default}
+.tax-cat h3 a{color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pill{
+  font-size:12.5px;line-height:1.35;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:3px 10px;
+  background:rgba(120,160,255,.06);
+}
+.tax-nomatch{
+  background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--cyan);
+  border-radius:12px;padding:14px 16px;margin:16px 0 0;color:#d7e3fb;font-size:15.5px;
+}
+.tax-close{margin-top:22px;font-size:16.5px;color:#d7e3fb;max-width:720px}
+.tax-close strong{color:#fff}
 
 /* ---------- contact form (support) ---------- */
 .cform{display:grid;gap:12px;max-width:560px;margin-top:14px}
