@@ -144,6 +144,15 @@
       textarea { min-height: 108px; resize: vertical; }
       input[type=file] { color: var(--ink-soft); font-size: 14.5px; margin: 4px 0 10px; }
       .ferr { color: var(--red); font-size: 14.5px; min-height: 22px; margin-top: 10px; }
+      /* industry picker (Tier 1 taxonomy, Dec 23, 2026) */
+      .ind-list { max-height: 264px; overflow-y: auto; margin-top: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--navy-panel); }
+      .ind-cat { padding: 9px 13px 3px; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-mute); }
+      .ind-sub { display: block; width: 100%; text-align: left; background: none; border: 0; color: var(--ink); font: inherit; font-size: 15px; padding: 8px 13px 8px 22px; cursor: pointer; }
+      .ind-sub:hover { background: rgba(255,255,255,.06); color: var(--cyan); }
+      .ind-empty { padding: 14px 13px; color: var(--ink-soft); font-size: 14.5px; }
+      .ind-picked { display: flex; align-items: center; gap: 10px; margin-top: 8px; background: var(--navy-panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 13px; font-size: 15px; }
+      .ind-picked b { font-weight: 700; }
+      .ind-change { margin-left: auto; background: none; border: 0; color: var(--cyan); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: underline; }
 
       /* confirmation */
       .stages { margin: 16px 0 4px; display: grid; gap: 9px; }
@@ -263,6 +272,7 @@
             { key: "bizName", label: "Business name", req: true, type: "text", ph: "e.g. Silver Sound Entertainment" },
             { key: "bizAddress", label: "Business address", type: "text", ph: "Street, city, state" },
             { key: "contactEmail", label: "Contact email", req: true, type: "email", ph: "you@yourcompany.com" },
+            { key: "industry", label: "Your industry", type: "industry" },
             { key: "logo", label: "Logo (optional — you can send it later)", type: "file" }
           ]
         },
@@ -411,6 +421,309 @@
         show("screen-step");
       });
 
+      /* ---------- industry picker ----------
+         Tier 1 of the locked industry taxonomy (Dec 23, 2026):
+         20 categories / 116 subcategories, exactly as curated in
+         gigconductor-rnd/industries-taxonomy.md. Tier 2 (the
+         long tail) is deliberately NOT listed — it is added as
+         customers ask, which is what the empty-state line below
+         invites. The pick rides the signup payload and shapes
+         the operator's onboarding. */
+      var INDUSTRIES = [
+        {
+          "name": "Entertainment & Event Talent",
+          "subs": [
+            "DJ Companies",
+            "MCs & Hosts",
+            "Cover Bands",
+            "Tribute Bands",
+            "Original Bands",
+            "Drum Lines",
+            "Photo Booth Rentals",
+            "Bounce House & Party Rentals",
+            "Clowns & Children's Entertainers",
+            "Balloon Artists & Decor",
+            "Face Painters",
+            "Magicians & Illusionists",
+            "Dancers & Choreographed Performers",
+            "Mascots (costumed character performers — party, brand and team mascots)",
+            "Karaoke & Trivia Hosts",
+            "Casino Party Dealers"
+          ]
+        },
+        {
+          "name": "Event Staffing & Hospitality",
+          "subs": [
+            "Brand Ambassadors & Promotional Staff",
+            "Catering Staff (servers, captains, kitchen help)",
+            "Bartenders for Hire",
+            "Banquet & Wedding Staff",
+            "Event Security Staff",
+            "Valet & Parking Staff",
+            "Concessions Staff",
+            "Street Teams & Flyer Distribution"
+          ]
+        },
+        {
+          "name": "Production & Technical Crews",
+          "subs": [
+            "AV Production Crews",
+            "Lighting Production",
+            "Staging & Rigging Crews",
+            "Sound Engineers & Audio Crews",
+            "Stagehands & Backstage Labor",
+            "LED Wall & Video Crews",
+            "Backline & Equipment Techs",
+            "Tour & Road Crews"
+          ]
+        },
+        {
+          "name": "Pet Services",
+          "subs": [
+            "Dog Walking",
+            "Pet Sitting & Drop-In Visits",
+            "Mobile Pet Grooming",
+            "Dog Training",
+            "Pet Waste Removal (yard scooping routes)"
+          ]
+        },
+        {
+          "name": "Cleaning Services",
+          "subs": [
+            "Residential Maid Services",
+            "Deep Cleaning & Move-In/Move-Out Cleaning",
+            "Short-Term Rental Turnover Cleaning (Airbnb/Vrbo turns)",
+            "Commercial Janitorial",
+            "Post-Construction Cleaning",
+            "Carpet & Upholstery Cleaning",
+            "Window Cleaning",
+            "Pressure Washing"
+          ]
+        },
+        {
+          "name": "Lawn, Yard & Outdoor Services",
+          "subs": [
+            "Lawn Mowing & Maintenance Routes",
+            "Landscaping Crews (install & enhancement projects)",
+            "Fertilization & Weed Control Routes",
+            "Irrigation & Sprinkler Service",
+            "Tree Care & Removal Crews",
+            "Leaf & Seasonal Cleanup",
+            "Snow & Ice Management",
+            "Holiday Lighting Installation"
+          ]
+        },
+        {
+          "name": "Pool & Spa Services",
+          "subs": [
+            "Pool Cleaning Routes",
+            "Pool Repair & Equipment Service"
+          ]
+        },
+        {
+          "name": "Pest & Wildlife Control",
+          "subs": [
+            "Pest Control Routes (recurring treatments)",
+            "Termite Inspection & Treatment",
+            "Mosquito & Tick Control",
+            "Wildlife Removal"
+          ]
+        },
+        {
+          "name": "Home Repair & Trades",
+          "subs": [
+            "Handyman Services",
+            "Painting Crews",
+            "Appliance Repair",
+            "Garage Door Service",
+            "HVAC Service (licensed trade)",
+            "Plumbing Service (licensed trade)",
+            "Electrical Service (licensed trade)",
+            "Flooring & Tile Installation Crews"
+          ]
+        },
+        {
+          "name": "Moving, Hauling & Labor",
+          "subs": [
+            "Local Moving Companies",
+            "Junk Removal & Hauling",
+            "Labor-Only Moving Help (loading/unloading crews)",
+            "Delivery & Courier Crews",
+            "Home Staging Crews"
+          ]
+        },
+        {
+          "name": "Automotive — Mobile Services",
+          "subs": [
+            "Mobile Car Detailing",
+            "Mobile Car Wash",
+            "Fleet Washing & Detailing",
+            "Mobile Mechanic & Roadside Repair",
+            "Mobile Tire Service",
+            "Paintless Dent Repair & Windshield Service"
+          ]
+        },
+        {
+          "name": "Care Services (Non-Medical)",
+          "subs": [
+            "In-Home Senior Companion Care",
+            "Home Care Aide Agencies (personal care, non-skilled)",
+            "Respite & Sitter Services",
+            "Nanny & Babysitting Agencies",
+            "Home Watch Services (seasonal/vacation homes)"
+          ]
+        },
+        {
+          "name": "Beauty & Wellness — Mobile",
+          "subs": [
+            "Mobile Hair Stylists & Barbers",
+            "Makeup Artists & Bridal Glam Squads",
+            "Mobile Nail Technicians",
+            "Mobile Massage Therapists"
+          ]
+        },
+        {
+          "name": "Sports, Fitness & Instruction",
+          "subs": [
+            "Personal Trainers (in-home & on-site)",
+            "Sports Coaching — Basketball",
+            "Sports Coaching — Football",
+            "Sports Coaching — Baseball & Softball",
+            "Sports Coaching — Soccer",
+            "Martial Arts Instruction",
+            "Swim Instructors & Lifeguard Staffing",
+            "Dance Instructors"
+          ]
+        },
+        {
+          "name": "Education & Lessons",
+          "subs": [
+            "In-Home Tutoring",
+            "Test Prep Instruction",
+            "Instrument Lessons (in-home instructors)",
+            "Singing & Vocal Lessons",
+            "Driving Instruction"
+          ]
+        },
+        {
+          "name": "Security Services",
+          "subs": [
+            "Contract Guard Firms (static posts)",
+            "Mobile Patrol Services",
+            "Executive Protection"
+          ]
+        },
+        {
+          "name": "Food & Beverage — Mobile",
+          "subs": [
+            "Food Truck Crews",
+            "Personal Chefs & Meal Prep Services",
+            "Coffee & Espresso Catering",
+            "Mobile Bartending Companies (full-service bar operations)"
+          ]
+        },
+        {
+          "name": "Property & Facility Field Services",
+          "subs": [
+            "Apartment & Rental Maintenance Techs",
+            "HOA & Community Field Services",
+            "Parking Lot Sweeping & Striping"
+          ]
+        },
+        {
+          "name": "Seasonal & Specialty Crews",
+          "subs": [
+            "Fireworks & Pyrotechnics Crews",
+            "Seasonal Attraction Staffing (haunted houses, holiday events)",
+            "Brand Activation Tour Crews (multi-city road teams)"
+          ]
+        },
+        {
+          "name": "Creative & Media — On Location",
+          "subs": [
+            "Event Photography",
+            "Event Videography",
+            "Real Estate Photography & Media"
+          ]
+        }
+      ];
+      var INDUSTRY_EMPTY_LINE = "Don\u2019t See Your Industry? Let Us Know \u2014 We\u2019re Always Adding More, And We\u2019d Love To Help You Out.";
+      function buildIndustryPicker() {
+        var box = document.createElement("div");
+        var pickedCat = state.answers.industryCategory || "";
+        var pickedSub = state.answers.industrySubcategory || "";
+        if (pickedCat && pickedSub) {
+          var chip = document.createElement("div");
+          chip.className = "ind-picked";
+          var txt = document.createElement("span");
+          var b = document.createElement("b");
+          b.textContent = pickedSub;
+          txt.appendChild(b);
+          txt.appendChild(document.createTextNode(" \u00b7 " + pickedCat));
+          var change = document.createElement("button");
+          change.type = "button";
+          change.className = "ind-change";
+          change.textContent = "Change";
+          change.addEventListener("click", function () {
+            state.answers.industryCategory = "";
+            state.answers.industrySubcategory = "";
+            renderStep();
+          });
+          chip.appendChild(txt);
+          chip.appendChild(change);
+          box.appendChild(chip);
+          return box;
+        }
+        var search = document.createElement("input");
+        search.type = "text";
+        search.id = "f-industry";
+        search.placeholder = "Search Your Industry";
+        search.setAttribute("aria-label", "Search your industry");
+        search.autocomplete = "off";
+        var list = document.createElement("div");
+        list.className = "ind-list";
+        function renderList() {
+          var q = search.value.trim().toLowerCase();
+          list.innerHTML = "";
+          var any = false;
+          INDUSTRIES.forEach(function (cat) {
+            var catHit = !q || cat.name.toLowerCase().indexOf(q) >= 0;
+            var subs = cat.subs.filter(function (sub) {
+              return catHit || sub.toLowerCase().indexOf(q) >= 0;
+            });
+            if (!subs.length) return;
+            any = true;
+            var h = document.createElement("div");
+            h.className = "ind-cat";
+            h.textContent = cat.name;
+            list.appendChild(h);
+            subs.forEach(function (sub) {
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "ind-sub";
+              btn.textContent = sub;
+              btn.addEventListener("click", function () {
+                state.answers.industryCategory = cat.name;
+                state.answers.industrySubcategory = sub;
+                renderStep();
+              });
+              list.appendChild(btn);
+            });
+          });
+          if (!any) {
+            var empty = document.createElement("div");
+            empty.className = "ind-empty";
+            empty.textContent = INDUSTRY_EMPTY_LINE;
+            list.appendChild(empty);
+          }
+        }
+        search.addEventListener("input", renderList);
+        renderList();
+        box.appendChild(search);
+        box.appendChild(list);
+        return box;
+      }
+
       /* ---------- wizard ---------- */
       function renderStep() {
         var step = STEPS[state.step];
@@ -434,6 +747,11 @@
           lab.appendChild(document.createTextNode(f.label));
           if (f.req) { var s = document.createElement("span"); s.className = "req"; s.textContent = " *"; lab.appendChild(s); }
           wrap.appendChild(lab);
+          if (f.type === "industry") {
+            var picker = buildIndustryPicker();
+            wrap.appendChild(picker);
+            return;
+          }
           var input;
           if (f.type === "textarea") {
             input = document.createElement("textarea");
@@ -468,7 +786,7 @@
       function collectStep() {
         var step = STEPS[state.step];
         step.fields.forEach(function (f) {
-          if (f.type === "file") return;
+          if (f.type === "file" || f.type === "industry") return;
           var el = $("f-" + f.key);
           if (el) state.answers[f.key] = el.value.trim();
         });
@@ -521,6 +839,7 @@
           owner: { name: a.ownerName || "", email: a.ownerEmail || "", phone: a.ownerPhone || "" },
           ownerPhone: a.ownerPhone || "",
           web: { address: a.webAddress || "", email: a.bizEmail || "" },
+          industry: { category: a.industryCategory || "", subcategory: a.industrySubcategory || "" },
           rosterClients: a.rosterClients || "",
           rateCard: a.rateCard || "",
           schedule: a.schedule || ""
