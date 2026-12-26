@@ -102,6 +102,11 @@
         border-radius: 10px; color: var(--ink); padding: 11px 13px; font-size: 15.5px;
         text-transform: uppercase; letter-spacing: .04em;
       }
+      .billrow { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+      .billrow .billlabel { font-size: 14.5px; font-weight: 600; }
+      .billrow .billopt[aria-pressed="true"] { outline: 2px solid var(--cyan, #22d3ee); }
+      .optinrow { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; font-size: 14.5px; cursor: pointer; }
+      .optinrow input { margin-top: 3px; }
       .codemsg { min-height: 24px; margin-top: 8px; font-size: 14.5px; }
       .codemsg.good { color: var(--green); font-weight: 600; }
       .codemsg.bad { color: var(--red); }
@@ -202,6 +207,19 @@
         </div>
         <p class="codemsg" id="code-msg" role="status"></p>
 
+        <!-- Self-serve extras (Phase 1): both blocks stay hidden unless the
+             console's tiers feed says the self-serve door is open. With the
+             door closed the page is byte-for-byte the manual-lane wizard. -->
+        <div class="billrow" id="billing-row" hidden>
+          <span class="billlabel">Billing</span>
+          <button class="btn btn-ghost billopt" type="button" id="bill-monthly" aria-pressed="true">Monthly</button>
+          <button class="btn btn-ghost billopt" type="button" id="bill-annual" aria-pressed="false">Annual — Two Months Free</button>
+        </div>
+        <label class="optinrow" id="autoconvert-row" hidden>
+          <input type="checkbox" id="autoconvert-check" />
+          <span>Save my card and start my plan automatically when my free term ends.</span>
+        </label>
+
         <div class="navrow">
           <button class="btn btn-primary" type="button" id="plan-continue">Continue →</button>
         </div>
@@ -261,7 +279,13 @@
         dealMessage: "",
         logoDataUrl: "",
         step: 0,
-        answers: {}
+        answers: {},
+        // Self-serve extras (Phase 1) — all inert unless the
+        // console's tiers feed reports the door open.
+        selfServe: false,
+        billingPeriod: "monthly",
+        autoConvertOptin: false,
+        codeFreePeriod: ""
       };
 
       var STEPS = [
@@ -366,10 +390,12 @@
           state.code = "";
           state.codeTier = null;
           state.dealMessage = "";
+          state.codeFreePeriod = "";
           $("code-input").value = "";
           setCodeMsg("Code removed — it was for a different plan. Type it again to re-check, or continue without one.", "bad");
         }
         renderTiers();
+        renderSelfServe();
       }
       function setCodeMsg(text, kind) {
         var m = $("code-msg");
@@ -381,9 +407,11 @@
           .then(function (r) { return r.json(); })
           .then(function (data) {
             state.tiers = data.tiers || [];
+            state.selfServe = data.selfServe === true;
             if (!state.tiers.length) throw new Error("empty");
             if (!state.tier) state.tier = state.tiers[0].key;
             renderTiers();
+            renderSelfServe();
           })
           .catch(function () {
             $("tiers").innerHTML = '<p class="lede">Plans didn\'t load — check your connection and <a href="">refresh</a>, or come back in a minute.</p>';
@@ -404,11 +432,14 @@
               state.code = code;
               state.codeTier = data.tier;
               state.dealMessage = data.message;
+              state.codeFreePeriod = data.freePeriod || "";
               state.tier = data.tier;
               renderTiers();
+              renderSelfServe();
               setCodeMsg("✓ " + data.message, "good");
             } else {
-              state.code = ""; state.codeTier = null; state.dealMessage = "";
+              state.code = ""; state.codeTier = null; state.dealMessage = ""; state.codeFreePeriod = "";
+              renderSelfServe();
               setCodeMsg(data.message || "That code doesn't look right.", "bad");
             }
           })
@@ -420,6 +451,22 @@
         renderStep();
         show("screen-step");
       });
+
+      /* ---------- self-serve extras (Phase 1) ----------
+         Everything here is gated on the console's selfServe
+         flag: door closed (or feed unreachable) and both blocks
+         stay hidden, the payload carries nothing extra, and the
+         wizard is exactly the manual-lane one. */
+      function renderSelfServe() {
+        var on = state.selfServe === true;
+        $("billing-row").hidden = !on;
+        $("autoconvert-row").hidden = !(on && state.codeFreePeriod && state.codeFreePeriod !== "none");
+        $("bill-monthly").setAttribute("aria-pressed", state.billingPeriod === "monthly" ? "true" : "false");
+        $("bill-annual").setAttribute("aria-pressed", state.billingPeriod === "annual" ? "true" : "false");
+      }
+      $("bill-monthly").addEventListener("click", function () { state.billingPeriod = "monthly"; renderSelfServe(); });
+      $("bill-annual").addEventListener("click", function () { state.billingPeriod = "annual"; renderSelfServe(); });
+      $("autoconvert-check").addEventListener("change", function (e) { state.autoConvertOptin = !!e.target.checked; });
 
       /* ---------- industry picker ----------
          Tier 1 of the locked industry taxonomy (Dec 23, 2026):
@@ -579,7 +626,7 @@
             "Mobile Hair Stylists & Barbers",
             "Makeup Artists & Bridal Glam Squads",
             "Mobile Nail Technicians",
-            "Mobile Massage Therapists"
+            "Massage Therapist"
           ]
         },
         {
@@ -844,6 +891,13 @@
           rateCard: a.rateCard || "",
           schedule: a.schedule || ""
         };
+        // Self-serve extras ride along ONLY when the door is
+        // open; with it closed the payload is exactly what the
+        // manual-lane wizard has always sent.
+        if (state.selfServe) {
+          payload.billingPeriod = state.billingPeriod;
+          payload.autoConvertOptin = !!state.autoConvertOptin;
+        }
         fetch(API + "/api/public/signup", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -854,6 +908,11 @@
             btn.disabled = false;
             btn.textContent = "Send it in →";
             if (out.status === 201 && out.data.ok) {
+              // Self-serve paid path: the console hands back a
+              // Stripe checkout — the signup continues there.
+              // (A promo signup, or the door closed, lands on the
+              // done screen below, unchanged.)
+              if (out.data.checkoutUrl) { location.href = out.data.checkoutUrl; return; }
               $("done-title").textContent = "Welcome Aboard, " + (a.bizName || "friend") + ".";
               if (state.dealMessage) {
                 var d = $("done-deal");
@@ -864,7 +923,8 @@
               return;
             }
             if (out.data && out.data.codeError) {
-              state.code = ""; state.codeTier = null; state.dealMessage = "";
+              state.code = ""; state.codeTier = null; state.dealMessage = ""; state.codeFreePeriod = "";
+              renderSelfServe();
               $("code-input").value = "";
               setCodeMsg(out.data.error, "bad");
               show("screen-plan");
