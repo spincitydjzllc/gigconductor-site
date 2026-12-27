@@ -257,15 +257,15 @@
         <div class="eyebrow">You&rsquo;re in</div>
         <h1 id="done-title">Welcome Aboard.</h1>
         <p class="lede" id="done-deal" hidden></p>
-        <p class="lede">Your signup is with the GigConductor team. We set up every business by hand — your branding, your people, your rates — so what happens next is personal, not automatic:</p>
-        <div class="stages">
+        <p class="lede" id="done-lede">Your signup is with the GigConductor team. We set up every business by hand — your branding, your people, your rates — so what happens next is personal, not automatic:</p>
+        <div class="stages" id="done-stages">
           <div class="stage"><b>1 · Handover</b><span>Anything you skipped, send it in whatever format you have it. Cleaning it up is our job.</span></div>
           <div class="stage"><b>2 · We Build Your Copy</b><span>Your own private system at your address, with your name and logo on it.</span></div>
           <div class="stage"><b>3 · Walkthrough</b><span>You check the loaded roster, clients and schedule, and we run one full booking together — offer to invoice.</span></div>
           <div class="stage"><b>4 · Training</b><span>One session for you, one short one for your managers. You hand logins to your talent in person.</span></div>
           <div class="stage"><b>5 · Go Live</b><span>Your copy opens with your real schedule already in it.</span></div>
         </div>
-        <p class="slogan">Watch the email you gave us — a person replies, not a bot.</p>
+        <p class="slogan" id="done-slogan">Watch the email you gave us — a person replies, not a bot.</p>
       </section>
     </main>
 
@@ -989,6 +989,19 @@
                 var d = $("done-deal");
                 d.hidden = false;
                 d.textContent = "Your deal: " + state.dealMessage;
+              }
+              // Door open (Dec 27, 2026): the console's signup
+              // response carries selfServe when this signup
+              // entered the self-serve lane and the confirmation
+              // email went out — the success copy says so, and
+              // the by-hand stages step aside. When the field is
+              // absent (door closed, a duplicate continuation, an
+              // older console), the page keeps the by-hand copy
+              // it has always shown.
+              if (out.data.selfServe === true && !out.data.continued) {
+                $("done-lede").textContent = "Check your email — a confirmation is on its way. Your copy is being built now; login instructions follow when it's ready.";
+                $("done-stages").hidden = true;
+                $("done-slogan").hidden = true;
               }
               show("screen-done");
               return;

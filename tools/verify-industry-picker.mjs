@@ -193,6 +193,42 @@ check(
     consoleJs.includes('ans("Industry"'),
 );
 
+// --- Done-screen success copy (Dec 27, 2026): the copy keys off
+// the routing the console's signup response carries. Door open
+// (fresh self-serve signup) shows the confirmation copy; door
+// closed / continuation / unknown keeps the by-hand text. ---
+check(
+  "done screen: the by-hand copy is the markup default (lede + stages + slogan, all keyed by id)",
+  html.includes('id="done-lede"') &&
+    html.includes("We set up every business by hand") &&
+    html.includes('id="done-stages"') &&
+    html.includes('id="done-slogan"') &&
+    html.includes("Watch the email you gave us — a person replies, not a bot."),
+);
+check(
+  "done screen: the door-open branch swaps in the confirmation copy and hides the by-hand stages + slogan",
+  html.includes("out.data.selfServe === true && !out.data.continued") &&
+    html.includes(
+      "Check your email — a confirmation is on its way. Your copy is being built now; login instructions follow when it's ready.",
+    ) &&
+    html.includes('$("done-lede").textContent') &&
+    html.includes('$("done-stages").hidden = true') &&
+    html.includes('$("done-slogan").hidden = true'),
+);
+check(
+  "done screen: the deal line still renders ahead of either copy branch",
+  html.includes('d.textContent = "Your deal: " + state.dealMessage') &&
+    html.indexOf('d.textContent = "Your deal: "') <
+      html.indexOf("out.data.selfServe === true"),
+);
+check(
+  "console: the signup response carries the routing and the confirmation machinery exists",
+  consoleJs.includes("selfServe: true") &&
+    consoleJs.includes("sendSignupConfirmationEmail") &&
+    consoleJs.includes('"/confirm-email"') &&
+    consoleJs.includes("email_verified_at"),
+);
+
 const bad = results.filter((r) => !r.ok);
 console.log(
   bad.length
