@@ -723,6 +723,7 @@
           change.className = "ind-change";
           change.textContent = "Change";
           change.addEventListener("click", function () {
+            collectStep();
             state.answers.industryCategory = "";
             state.answers.industrySubcategory = "";
             renderStep();
@@ -757,6 +758,10 @@
         function pickIndustry(cat, sub) {
           state.answers.industryCategory = cat.name;
           state.answers.industrySubcategory = sub;
+          /* Bank the step's live field values before the
+             re-render, or anything typed but not yet collected
+             by a Back/Continue click is lost (Dec 26, 2026). */
+          collectStep();
           renderStep();
         }
         function subButton(cat, sub, withParent) {

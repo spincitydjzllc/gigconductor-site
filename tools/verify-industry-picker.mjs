@@ -167,6 +167,13 @@ check(
     'industry: { category: a.industryCategory || "", subcategory: a.industrySubcategory || "" }',
   ),
 );
+check(
+  "a pick (or Change) banks the step's typed values before re-rendering, so un-collected typing is never lost (Dec 26, 2026)",
+  html.includes("collectStep();\n          renderStep();") &&
+    html.includes(
+      'change.addEventListener("click", function () {\n            collectStep();',
+    ),
+);
 
 // --- Console storage. ---
 const consoleJs = fs.readFileSync(
