@@ -94,9 +94,54 @@ check(
     html.includes('search.addEventListener("input", renderList)'),
 );
 check(
-  "filter: a subcategory match surfaces its parent category (category header rendered for any matching sub)",
+  "search: while a term is present, results are flat subcategory rows, each naming its parent category alongside",
   html.includes("catHit || sub.toLowerCase().indexOf(q) >= 0") &&
-    html.includes('h.textContent = cat.name'),
+    html.includes('par.className = "ind-parent"') &&
+    html.includes('par.textContent = " \\u00b7 " + cat.name'),
+);
+check(
+  "accordion (Dec 26, 2026): category headers are real buttons with aria-expanded, one open at a time, both levels sorted A–Z at render",
+  html.includes('h.className = "ind-cat-btn"') &&
+    html.includes('h.setAttribute("aria-expanded", open ? "true" : "false")') &&
+    html.includes('openCat = open ? "" : cat.name') &&
+    html.includes("cat.subs.slice().sort(alphaCmp)") &&
+    html.includes("a.localeCompare(b)"),
+);
+check(
+  "dropdown panel (Dec 26, 2026): the results list floats over the content below (absolute overlay in a positioned wrap), so opening it never grows the page",
+  html.includes(".ind-wrap { position: relative; }") &&
+    /\.ind-list \{[^}]*position: absolute/.test(html) &&
+    html.includes('box.className = "ind-wrap"'),
+);
+const step1 = html.slice(
+  html.indexOf('title: "Your Business"'),
+  html.indexOf('title: "The Owner Login"'),
+);
+const fieldOrder = [
+  "bizName",
+  "bizAddress",
+  "yourName",
+  "contactEmail",
+  "phone",
+  "industry",
+  "logo",
+].map((k) => step1.indexOf(`key: "${k}"`));
+check(
+  "Step 1 field order: Business name, Business address, Your name, Contact email, Phone, Your industry, Logo (Dec 26, 2026)",
+  fieldOrder.every((v, i) => v >= 0 && (i === 0 || v > fieldOrder[i - 1])),
+  fieldOrder.join(","),
+);
+check(
+  "Step 1: 'Your name' is required like Business name / Contact email; 'Phone' is optional with the setup helper line",
+  html.includes('{ key: "yourName", label: "Your name", req: true, type: "text"') &&
+    html.includes('{ key: "phone", label: "Phone", type: "tel"') &&
+    html.includes('help: "So we can help you get set up"') &&
+    html.includes('help.className = "fhelp"'),
+);
+check(
+  "the Step 1 name + phone ride the signup payload as owner_name / phone",
+  html.includes('owner_name: a.yourName || ""') &&
+    html.includes('phone: a.phone || ""'),
 );
 const EMPTY =
   "Don’t See Your Industry? Let Us Know — We’re Always Adding More, And We’d Love To Help You Out.";

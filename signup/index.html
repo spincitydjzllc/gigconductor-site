@@ -56,7 +56,7 @@
         border-bottom: 1px solid var(--line);
       }
       .bar {
-        max-width: 880px; margin: 0 auto; padding: 10px 20px;
+        max-width: 880px; margin: 0 auto; padding: 6px 20px;
         display: flex; align-items: center; gap: 16px;
       }
       .bar .brand img { width: min(190px, 44vw); height: auto; display: block; }
@@ -64,7 +64,7 @@
       .bar .home:hover { color: #fff; }
       main {
         flex: 1; width: 100%; max-width: 880px; margin: 0 auto;
-        padding: 22px 20px 10px;
+        padding: 8px 20px 6px;
         display: flex; flex-direction: column; justify-content: center;
       }
       .screen { display: none; }
@@ -123,38 +123,46 @@
       .btn-primary:disabled { opacity: .55; cursor: wait; }
       .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
       .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
-      .navrow { display: flex; gap: 10px; align-items: center; margin-top: 20px; flex-wrap: wrap; }
+      .navrow { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
       .skip { margin-left: auto; color: var(--ink-mute); font-size: 14.5px; background: none; border: 0; cursor: pointer; text-decoration: underline; font: inherit; }
       .skip:hover { color: var(--ink); }
 
       /* wizard */
-      .progress { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-      .progress .ptext { color: var(--ink-mute); font-size: 13.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+      .progress { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+      .progress .ptext { color: var(--ink-mute); font-size: 13.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; line-height: 1.35; }
       .dots { display: flex; gap: 6px; margin-left: auto; }
       .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); display: block; }
       .dots i.on { background: var(--cyan); }
       .dots i.done { background: var(--blue); }
       .stepcard {
         background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-        padding: 20px 20px 8px;
+        padding: 10px 20px 6px;
       }
-      .stepcard h2 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
-      .stepcard .hint { color: var(--ink-soft); font-size: 14.5px; margin-bottom: 6px; }
-      label { display: block; font-size: 13.5px; color: var(--ink-mute); margin: 13px 0 5px; font-weight: 600; }
+      .stepcard h2 { font-size: 22px; font-weight: 700; margin-bottom: 2px; }
+      .stepcard .hint { color: var(--ink-soft); font-size: 14.5px; margin-bottom: 2px; }
+      label { display: block; font-size: 13.5px; color: var(--ink-mute); margin: 6px 0 4px; font-weight: 600; line-height: 1.35; }
       label .req { color: var(--gold); }
-      input[type=text], input[type=email], textarea {
+      input[type=text], input[type=email], input[type=tel], textarea {
         width: 100%; background: var(--navy-panel); border: 1px solid var(--line);
-        border-radius: 10px; color: var(--ink); padding: 11px 13px; font-size: 15.5px; font: inherit;
+        border-radius: 10px; color: var(--ink); padding: 9px 13px; font-size: 15.5px; font: inherit; line-height: 1.35;
       }
       textarea { min-height: 108px; resize: vertical; }
-      input[type=file] { color: var(--ink-soft); font-size: 14.5px; margin: 4px 0 10px; }
-      .ferr { color: var(--red); font-size: 14.5px; min-height: 22px; margin-top: 10px; }
-      /* industry picker (Tier 1 taxonomy, Dec 23, 2026) */
-      .ind-list { max-height: 264px; overflow-y: auto; margin-top: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--navy-panel); }
-      .ind-cat { padding: 9px 13px 3px; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-mute); }
+      input[type=file] { color: var(--ink-soft); font-size: 14.5px; margin: 2px 0 4px; }
+      .ferr { color: var(--red); font-size: 14.5px; min-height: 20px; margin-top: 6px; }
+      /* industry picker (Tier 1 taxonomy, Dec 23, 2026; dropdown
+         accordion + flat search results, Dec 26, 2026) */
+      .ind-wrap { position: relative; }
+      .ind-list { position: absolute; left: 0; right: 0; top: 100%; z-index: 40; max-height: min(264px, 50vh); overflow-y: auto; margin-top: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--navy-panel); box-shadow: 0 18px 40px rgba(2, 4, 26, .5); }
+      .ind-cat-btn { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; background: none; border: 0; border-top: 1px solid var(--line); color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 11px 13px; cursor: pointer; text-align: left; }
+      .ind-cat-btn:first-child { border-top: 0; }
+      .ind-cat-btn:hover { color: var(--cyan); }
+      .ind-cat-btn::after { content: ""; flex: none; width: 8px; height: 8px; border-right: 2px solid var(--ink-mute); border-bottom: 2px solid var(--ink-mute); transform: rotate(45deg); transition: transform .15s ease; }
+      .ind-cat-btn[aria-expanded="true"]::after { transform: rotate(225deg); }
       .ind-sub { display: block; width: 100%; text-align: left; background: none; border: 0; color: var(--ink); font: inherit; font-size: 15px; padding: 8px 13px 8px 22px; cursor: pointer; }
       .ind-sub:hover { background: rgba(255,255,255,.06); color: var(--cyan); }
+      .ind-parent { color: var(--ink-mute); font-size: 13px; }
       .ind-empty { padding: 14px 13px; color: var(--ink-soft); font-size: 14.5px; }
+      .fhelp { color: var(--ink-soft); font-size: 13.5px; margin: 3px 0 0; }
       .ind-picked { display: flex; align-items: center; gap: 10px; margin-top: 8px; background: var(--navy-panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 13px; font-size: 15px; }
       .ind-picked b { font-weight: 700; }
       .ind-change { margin-left: auto; background: none; border: 0; color: var(--cyan); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: underline; }
@@ -164,16 +172,16 @@
       .stage { display: flex; gap: 12px; align-items: baseline; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
       .stage b { font-family: "Poppins", sans-serif; color: var(--cyan); font-size: 14px; white-space: nowrap; }
       .stage span { color: var(--ink-soft); font-size: 14.5px; }
-      footer { max-width: 880px; margin: 0 auto; width: 100%; padding: 12px 20px 18px; color: var(--ink-mute); font-size: 13px; display: flex; gap: 16px; flex-wrap: wrap; }
+      footer { max-width: 880px; margin: 0 auto; width: 100%; padding: 8px 20px 10px; color: var(--ink-mute); font-size: 13px; display: flex; gap: 16px; flex-wrap: wrap; }
       footer a { color: var(--ink-mute); }
       @media (max-width: 680px) {
-        main { padding-top: 16px; justify-content: flex-start; }
+        main { padding-top: 8px; justify-content: flex-start; }
         .tiers { grid-template-columns: 1fr; gap: 9px; margin: 14px 0 10px; }
         .tier { padding: 11px 14px 10px; }
         .tier .tprice { font-size: 22px; }
         .tier ul { display: none; }
         .tier .ttag { margin-bottom: 0; }
-        .stepcard { padding: 16px 15px 4px; }
+        .stepcard { padding: 10px 15px 4px; }
         textarea { min-height: 88px; }
       }
     </style>
@@ -295,7 +303,9 @@
           fields: [
             { key: "bizName", label: "Business name", req: true, type: "text", ph: "e.g. Silver Sound Entertainment" },
             { key: "bizAddress", label: "Business address", type: "text", ph: "Street, city, state" },
+            { key: "yourName", label: "Your name", req: true, type: "text", ph: "First and last name" },
             { key: "contactEmail", label: "Contact email", req: true, type: "email", ph: "you@yourcompany.com" },
+            { key: "phone", label: "Phone", type: "tel", ph: "Best number to reach you", help: "So we can help you get set up" },
             { key: "industry", label: "Your industry", type: "industry" },
             { key: "logo", label: "Logo (optional — you can send it later)", type: "file" }
           ]
@@ -697,6 +707,7 @@
       var INDUSTRY_EMPTY_LINE = "Don\u2019t See Your Industry? Let Us Know \u2014 We\u2019re Always Adding More, And We\u2019d Love To Help You Out.";
       function buildIndustryPicker() {
         var box = document.createElement("div");
+        box.className = "ind-wrap";
         var pickedCat = state.answers.industryCategory || "";
         var pickedSub = state.answers.industrySubcategory || "";
         if (pickedCat && pickedSub) {
@@ -729,40 +740,87 @@
         search.autocomplete = "off";
         var list = document.createElement("div");
         list.className = "ind-list";
+        /* Dropdown accordion (Josh, Dec 26, 2026): the flat
+           grouped list was a scroll marathon. The taxonomy data
+           above stays in its curated order; the picker presents
+           a sorted view — categories A–Z, subcategories A–Z —
+           one category open at a time. While a search term is
+           present the accordion gives way to a flat list of the
+           matching subcategories, each naming its parent
+           category alongside. A pick stores exactly the same
+           category + subcategory answers it always has. */
+        function alphaCmp(a, b) { return a.localeCompare(b); }
+        var CATS = INDUSTRIES.map(function (cat) {
+          return { name: cat.name, subs: cat.subs.slice().sort(alphaCmp) };
+        }).sort(function (a, b) { return alphaCmp(a.name, b.name); });
+        var openCat = "";
+        function pickIndustry(cat, sub) {
+          state.answers.industryCategory = cat.name;
+          state.answers.industrySubcategory = sub;
+          renderStep();
+        }
+        function subButton(cat, sub, withParent) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ind-sub";
+          if (withParent) {
+            var nm = document.createElement("span");
+            nm.textContent = sub;
+            var par = document.createElement("span");
+            par.className = "ind-parent";
+            par.textContent = " \u00b7 " + cat.name;
+            btn.appendChild(nm);
+            btn.appendChild(par);
+          } else {
+            btn.textContent = sub;
+          }
+          btn.addEventListener("click", function () { pickIndustry(cat, sub); });
+          return btn;
+        }
         function renderList() {
           var q = search.value.trim().toLowerCase();
           list.innerHTML = "";
-          var any = false;
-          INDUSTRIES.forEach(function (cat) {
-            var catHit = !q || cat.name.toLowerCase().indexOf(q) >= 0;
-            var subs = cat.subs.filter(function (sub) {
-              return catHit || sub.toLowerCase().indexOf(q) >= 0;
-            });
-            if (!subs.length) return;
-            any = true;
-            var h = document.createElement("div");
-            h.className = "ind-cat";
-            h.textContent = cat.name;
-            list.appendChild(h);
-            subs.forEach(function (sub) {
-              var btn = document.createElement("button");
-              btn.type = "button";
-              btn.className = "ind-sub";
-              btn.textContent = sub;
-              btn.addEventListener("click", function () {
-                state.answers.industryCategory = cat.name;
-                state.answers.industrySubcategory = sub;
-                renderStep();
+          if (q) {
+            var hits = [];
+            CATS.forEach(function (cat) {
+              var catHit = cat.name.toLowerCase().indexOf(q) >= 0;
+              cat.subs.forEach(function (sub) {
+                if (catHit || sub.toLowerCase().indexOf(q) >= 0) hits.push({ cat: cat, sub: sub });
               });
-              list.appendChild(btn);
             });
-          });
-          if (!any) {
-            var empty = document.createElement("div");
-            empty.className = "ind-empty";
-            empty.textContent = INDUSTRY_EMPTY_LINE;
-            list.appendChild(empty);
+            hits.sort(function (a, b) { return alphaCmp(a.sub, b.sub); });
+            if (!hits.length) {
+              var empty = document.createElement("div");
+              empty.className = "ind-empty";
+              empty.textContent = INDUSTRY_EMPTY_LINE;
+              list.appendChild(empty);
+              return;
+            }
+            hits.forEach(function (hit) { list.appendChild(subButton(hit.cat, hit.sub, true)); });
+            return;
           }
+          CATS.forEach(function (cat, i) {
+            var open = openCat === cat.name;
+            var h = document.createElement("button");
+            h.type = "button";
+            h.className = "ind-cat-btn";
+            h.textContent = cat.name;
+            h.setAttribute("aria-expanded", open ? "true" : "false");
+            h.setAttribute("aria-controls", "ind-subs-" + i);
+            h.addEventListener("click", function () {
+              openCat = open ? "" : cat.name;
+              renderList();
+            });
+            list.appendChild(h);
+            if (open) {
+              var group = document.createElement("div");
+              group.id = "ind-subs-" + i;
+              group.setAttribute("role", "group");
+              group.setAttribute("aria-label", cat.name);
+              cat.subs.forEach(function (sub) { group.appendChild(subButton(cat, sub, false)); });
+              list.appendChild(group);
+            }
+          });
         }
         search.addEventListener("input", renderList);
         renderList();
@@ -826,6 +884,12 @@
           if (f.ph) input.placeholder = f.ph;
           if (f.type !== "file") input.value = state.answers[f.key] || "";
           wrap.appendChild(input);
+          if (f.help) {
+            var help = document.createElement("p");
+            help.className = "fhelp";
+            help.textContent = f.help;
+            wrap.appendChild(help);
+          }
         });
         var first = wrap.querySelector("input, textarea");
         if (first) first.focus({ preventScroll: true });
@@ -885,6 +949,8 @@
           business: { name: a.bizName || "", address: a.bizAddress || "", contactEmail: a.contactEmail || "", logoDataUrl: state.logoDataUrl || "" },
           owner: { name: a.ownerName || "", email: a.ownerEmail || "", phone: a.ownerPhone || "" },
           ownerPhone: a.ownerPhone || "",
+          owner_name: a.yourName || "",
+          phone: a.phone || "",
           web: { address: a.webAddress || "", email: a.bizEmail || "" },
           industry: { category: a.industryCategory || "", subcategory: a.industrySubcategory || "" },
           rosterClients: a.rosterClients || "",
