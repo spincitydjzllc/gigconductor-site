@@ -180,6 +180,10 @@
       }
       .logo-remove:hover { color: var(--ink); }
       .ferr { color: var(--red); font-size: 14.5px; min-height: 14px; margin-top: 4px; }
+      /* Turnstile box: zero-height while empty (the standing state); it only
+         takes room if a challenge actually renders at submit time. */
+      #turnstile-box { margin-top: 12px; }
+      #turnstile-box:empty { margin-top: 0; }
       /* industry picker (Tier 1 taxonomy, Dec 23, 2026; true
          dropdowns, Dec 27, 2026 — Josh, looking at the Dec 26
          accordion: "This is not a dropdown," and its floating
@@ -276,6 +280,9 @@
           <div id="step-fields"></div>
           <p class="ferr" id="step-err" role="alert"></p>
         </div>
+        <!-- Turnstile (Dec 27, 2026): stays empty unless the console's tiers
+             feed hands over a site key; the challenge runs at submit time. -->
+        <div id="turnstile-box"></div>
         <div class="navrow">
           <button class="btn btn-ghost" type="button" id="step-back">← Back</button>
           <button class="btn btn-primary" type="button" id="step-next">Continue →</button>
@@ -325,7 +332,13 @@
         selfServe: false,
         billingPeriod: "monthly",
         autoConvertOptin: false,
-        codeFreePeriod: ""
+        codeFreePeriod: "",
+        // Turnstile (Dec 27, 2026) — all inert unless the
+        // console's tiers feed hands over a site key.
+        turnstileSiteKey: null,
+        turnstileWidgetId: null,
+        turnstileToken: null,
+        turnstilePending: false
       };
 
       var STEPS = [
@@ -450,6 +463,8 @@
           .then(function (data) {
             state.tiers = data.tiers || [];
             state.selfServe = data.selfServe === true;
+            state.turnstileSiteKey = data.turnstileSiteKey || null;
+            setupTurnstile();
             if (!state.tiers.length) throw new Error("empty");
             if (!state.tier) state.tier = state.tiers[0].key;
             renderTiers();
@@ -1009,7 +1024,77 @@
         }
         submit();
       }
+      /* ---------- Turnstile (Dec 27, 2026) ----------
+         The human check, present ONLY while the console's tiers
+         feed carries a site key (which it does only while the
+         console enforces — the pair arrives together). The
+         widget renders invisibly into the step screen and the
+         challenge EXECUTES at submit time, so the token is
+         always fresh; its callback carries the flow into
+         finishSubmit(). No site key: nothing loads, nothing
+         renders, and the payload never gains the token field. */
+      function setupTurnstile() {
+        if (!state.turnstileSiteKey) return;
+        if (window.turnstile) { renderTurnstile(); return; }
+        window.gcTurnstileReady = function () { renderTurnstile(); };
+        var s = document.createElement("script");
+        s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=gcTurnstileReady";
+        s.async = true;
+        s.defer = true;
+        document.head.appendChild(s);
+      }
+      function renderTurnstile() {
+        if (!window.turnstile || state.turnstileWidgetId !== null) return;
+        try {
+          state.turnstileWidgetId = window.turnstile.render("#turnstile-box", {
+            sitekey: state.turnstileSiteKey,
+            execution: "execute",
+            callback: function (token) {
+              state.turnstileToken = token;
+              finishSubmit();
+            },
+            "error-callback": function () {
+              state.turnstilePending = false;
+              var btn = $("step-next");
+              btn.disabled = false;
+              btn.textContent = "Send it in →";
+              $("step-err").textContent = "The human check hit a snag — try again in a moment.";
+            },
+            "expired-callback": function () { state.turnstileToken = null; }
+          });
+        } catch (e) { /* the submit gate reports a widget that never became usable */ }
+      }
+      function resetTurnstile() {
+        state.turnstilePending = false;
+        state.turnstileToken = null;
+        if (window.turnstile && state.turnstileWidgetId !== null) {
+          try { window.turnstile.reset(state.turnstileWidgetId); } catch (e) {}
+        }
+      }
       function submit() {
+        if (state.turnstileSiteKey) {
+          if (!window.turnstile || state.turnstileWidgetId === null) {
+            $("step-err").textContent = "The human check couldn't load — check your connection, refresh the page, and try again.";
+            return;
+          }
+          if (state.turnstilePending) return;
+          state.turnstilePending = true;
+          var btn = $("step-next");
+          btn.disabled = true;
+          btn.textContent = "Checking…";
+          try {
+            window.turnstile.execute(state.turnstileWidgetId);
+          } catch (e) {
+            state.turnstilePending = false;
+            btn.disabled = false;
+            btn.textContent = "Send it in →";
+            $("step-err").textContent = "The human check hit a snag — try again in a moment.";
+          }
+          return;
+        }
+        finishSubmit();
+      }
+      function finishSubmit() {
         var btn = $("step-next");
         btn.disabled = true;
         btn.textContent = "Sending…";
@@ -1035,6 +1120,12 @@
           payload.billingPeriod = state.billingPeriod;
           payload.autoConvertOptin = !!state.autoConvertOptin;
         }
+        // The Turnstile token rides ONLY while the human check
+        // is on; with no site key the payload stays byte-for-byte
+        // the manual-lane one.
+        if (state.turnstileSiteKey) {
+          payload.turnstileToken = state.turnstileToken || "";
+        }
         fetch(API + "/api/public/signup", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -1042,6 +1133,9 @@
         })
           .then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); })
           .then(function (out) {
+            // The token is single-use and now spent either way —
+            // reset so a retry runs a fresh challenge.
+            resetTurnstile();
             btn.disabled = false;
             btn.textContent = "Send it in →";
             if (out.status === 201 && out.data.ok) {
@@ -1083,6 +1177,7 @@
             $("step-err").textContent = (out.data && out.data.error) || "Something went wrong — try again in a moment.";
           })
           .catch(function () {
+            resetTurnstile();
             btn.disabled = false;
             btn.textContent = "Send it in →";
             $("step-err").textContent = "Couldn't reach us — check your connection and try again.";
