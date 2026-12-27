@@ -158,7 +158,27 @@
         border-radius: 10px; color: var(--ink); padding: 8px 13px; font-size: 15.5px; font: inherit; line-height: 1.35;
       }
       textarea { min-height: 108px; resize: vertical; }
-      input[type=file] { color: var(--ink-soft); font-size: 14.5px; margin: 2px 0 4px; }
+      /* logo upload (restyled Dec 27, 2026 — Josh flagged the raw
+         browser-default "Choose File / No file chosen" control from
+         a photo: it looked broken next to the styled form. The
+         native input is visually hidden; a branded button in the
+         form's own style opens it, the picked file's name shows
+         beside the button, and Remove clears back to the same
+         no-file state. Behavior, accept types, the 2 MB limit and
+         the logoDataUrl payload are unchanged.) */
+      .visually-hidden {
+        position: absolute; width: 1px; height: 1px; margin: -1px;
+        opacity: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+      }
+      .logo-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 2px 0 4px; }
+      .logo-btn { min-height: 40px; padding: 8px 18px; font-size: 14.5px; }
+      .logo-row input:focus-visible + .logo-btn { outline: 2px solid var(--cyan); outline-offset: 2px; }
+      .logo-name { color: var(--ink-soft); font-size: 14.5px; overflow-wrap: anywhere; }
+      .logo-remove {
+        background: none; border: 0; padding: 0; cursor: pointer; font: inherit;
+        color: var(--ink-mute); font-size: 14px; text-decoration: underline;
+      }
+      .logo-remove:hover { color: var(--ink); }
       .ferr { color: var(--red); font-size: 14.5px; min-height: 14px; margin-top: 4px; }
       /* industry picker (Tier 1 taxonomy, Dec 23, 2026; true
          dropdowns, Dec 27, 2026 — Josh, looking at the Dec 26
@@ -297,6 +317,7 @@
         codeTier: null,
         dealMessage: "",
         logoDataUrl: "",
+        logoName: "",
         step: 0,
         answers: {},
         // Self-serve extras (Phase 1) — all inert unless the
@@ -873,24 +894,59 @@
             return;
           }
           var input;
+          var fileRow = null;
           if (f.type === "textarea") {
             input = document.createElement("textarea");
           } else if (f.type === "file") {
             input = document.createElement("input");
             input.type = "file";
             input.accept = "image/png,image/jpeg,image/webp,image/gif";
+            input.className = "visually-hidden";
+            fileRow = document.createElement("div");
+            fileRow.className = "logo-row";
+            var uploadBtn = document.createElement("label");
+            uploadBtn.className = "btn btn-ghost logo-btn";
+            uploadBtn.setAttribute("for", "f-" + f.key);
+            uploadBtn.textContent = "Upload Your Logo";
+            var nameSpan = document.createElement("span");
+            nameSpan.className = "logo-name";
+            var removeBtn = document.createElement("button");
+            removeBtn.type = "button";
+            removeBtn.className = "logo-remove";
+            removeBtn.textContent = "Remove";
+            function showLogoName() {
+              var has = !!state.logoName;
+              nameSpan.textContent = has ? state.logoName : "";
+              nameSpan.hidden = !has;
+              removeBtn.hidden = !has;
+            }
             input.addEventListener("change", function () {
               var file = input.files && input.files[0];
-              if (!file) { state.logoDataUrl = ""; return; }
+              if (!file) { state.logoDataUrl = ""; state.logoName = ""; showLogoName(); return; }
               if (file.size > 2 * 1024 * 1024) {
                 $("step-err").textContent = "That logo is over 2 MB — skip it for now and send it later.";
                 input.value = "";
+                state.logoName = "";
+                showLogoName();
                 return;
               }
+              state.logoName = file.name;
+              showLogoName();
               var reader = new FileReader();
               reader.onload = function () { state.logoDataUrl = String(reader.result || ""); };
               reader.readAsDataURL(file);
             });
+            removeBtn.addEventListener("click", function () {
+              input.value = "";
+              state.logoDataUrl = "";
+              state.logoName = "";
+              showLogoName();
+            });
+            fileRow.appendChild(input);
+            fileRow.appendChild(uploadBtn);
+            fileRow.appendChild(nameSpan);
+            fileRow.appendChild(removeBtn);
+            showLogoName();
           } else {
             input = document.createElement("input");
             input.type = f.type;
@@ -898,7 +954,7 @@
           input.id = "f-" + f.key;
           if (f.ph) input.placeholder = f.ph;
           if (f.type !== "file") input.value = state.answers[f.key] || "";
-          wrap.appendChild(input);
+          wrap.appendChild(f.type === "file" ? fileRow : input);
           if (f.help) {
             var help = document.createElement("p");
             help.className = "fhelp";

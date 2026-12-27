@@ -113,12 +113,22 @@ check(
     html.includes("subSel.disabled = false"),
 );
 check(
-  "no floating panel (Dec 27, 2026 — Josh: the accordion panel sat 'out wack with the pill behind it'): the accordion and its absolute overlay are gone, the selects sit in normal flow at full field width, nothing is positioned over anything",
+  "no floating panel (Dec 27, 2026 — Josh: the accordion panel sat 'out wack with the pill behind it'): the accordion and its absolute overlay are gone, the selects sit in normal flow at full field width, nothing is positioned over anything (the one allowed position:absolute is the logo input's .visually-hidden utility — clipped to 1px at opacity 0, it overlays nothing)",
   !html.includes(".ind-list") &&
     !html.includes("ind-cat-btn") &&
-    !html.includes("position: absolute") &&
+    (html.match(/position: absolute/g) || []).length === 1 &&
+    html.includes(".visually-hidden {") &&
     html.includes('box.className = "ind-wrap"') &&
     html.includes("select {\n        width: 100%;"),
+);
+check(
+  "logo upload is a branded button, not the raw file control (Dec 27, 2026 — Josh, from a photo: 'What's the choose file upload for'): the native input is visually hidden, an 'Upload Your Logo' button in the form's own style opens it, the picked file's name shows beside it with a Remove that clears to the same no-file state; the label, accept types, the 2 MB limit and the logoDataUrl payload are unchanged",
+  html.includes('uploadBtn.textContent = "Upload Your Logo"') &&
+    html.includes('input.className = "visually-hidden"') &&
+    html.includes('removeBtn.textContent = "Remove"') &&
+    html.includes('input.accept = "image/png,image/jpeg,image/webp,image/gif"') &&
+    html.includes("file.size > 2 * 1024 * 1024") &&
+    html.includes('logoDataUrl: state.logoDataUrl || ""'),
 );
 check(
   "wizard shell is top-anchored (Dec 27, 2026 — Josh: 'a lot of space unused up here… move the whole thing up some'): main starts content under the header instead of vertically centering it into a dead band",
