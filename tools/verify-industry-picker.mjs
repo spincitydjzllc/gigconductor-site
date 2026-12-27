@@ -91,27 +91,45 @@ check(
 check(
   "search field: 'Search Your Industry' placeholder, live input filtering",
   html.includes('search.placeholder = "Search Your Industry"') &&
-    html.includes('search.addEventListener("input", renderList)'),
+    html.includes('search.addEventListener("input", renderDropdowns)'),
 );
 check(
-  "search: while a term is present, results are flat subcategory rows, each naming its parent category alongside",
+  "search: while a term is present, the Industry dropdown holds a flat A–Z list of matching subcategories, each naming its parent category alongside",
   html.includes("catHit || sub.toLowerCase().indexOf(q) >= 0") &&
-    html.includes('par.className = "ind-parent"') &&
-    html.includes('par.textContent = " \\u00b7 " + cat.name'),
+    html.includes("addOption(subSel, hit.sub, hit.sub, hit.cat.name, false)") &&
+    html.includes('opt.textContent = hit.sub + " \\u00b7 " + hit.cat.name'),
 );
 check(
-  "accordion (Dec 26, 2026): category headers are real buttons with aria-expanded, one open at a time, both levels sorted A–Z at render",
-  html.includes('h.className = "ind-cat-btn"') &&
-    html.includes('h.setAttribute("aria-expanded", open ? "true" : "false")') &&
-    html.includes('openCat = open ? "" : cat.name') &&
+  "true dropdowns (Dec 27, 2026 — Josh: the accordion was 'not a dropdown'): two native selects, Category then Industry, both sorted A–Z at render, Industry disabled until a category is chosen",
+  html.includes('document.createElement("select")') &&
+    html.includes('catSel.id = "f-industry-category"') &&
+    html.includes('subSel.id = "f-industry-subcategory"') &&
+    html.includes('catSel.setAttribute("aria-label", "Category")') &&
+    html.includes('subSel.setAttribute("aria-label", "Industry")') &&
     html.includes("cat.subs.slice().sort(alphaCmp)") &&
-    html.includes("a.localeCompare(b)"),
+    html.includes("a.localeCompare(b)") &&
+    html.includes('addOption(subSel, "", "Industry — Pick A Category First", "", true)') &&
+    html.includes("subSel.disabled = true") &&
+    html.includes("subSel.disabled = false"),
 );
 check(
-  "dropdown panel (Dec 26, 2026): the results list floats over the content below (absolute overlay in a positioned wrap), so opening it never grows the page",
-  html.includes(".ind-wrap { position: relative; }") &&
-    /\.ind-list \{[^}]*position: absolute/.test(html) &&
-    html.includes('box.className = "ind-wrap"'),
+  "no floating panel (Dec 27, 2026 — Josh: the accordion panel sat 'out wack with the pill behind it'): the accordion and its absolute overlay are gone, the selects sit in normal flow at full field width, nothing is positioned over anything",
+  !html.includes(".ind-list") &&
+    !html.includes("ind-cat-btn") &&
+    !html.includes("position: absolute") &&
+    html.includes('box.className = "ind-wrap"') &&
+    html.includes("select {\n        width: 100%;"),
+);
+check(
+  "wizard shell is top-anchored (Dec 27, 2026 — Josh: 'a lot of space unused up here… move the whole thing up some'): main starts content under the header instead of vertically centering it into a dead band",
+  html.includes(
+    "display: flex; flex-direction: column; justify-content: flex-start;",
+  ) && !/main \{[^}]*justify-content: center/.test(html),
+);
+check(
+  "horizontal fit guards (Dec 27, 2026): the shell can never scroll sideways — body overflow-x hidden, form controls capped at 100% width",
+  html.includes("body { overflow-x: hidden; }") &&
+    html.includes("img, input, select, textarea { max-width: 100%; }"),
 );
 const step1 = html.slice(
   html.indexOf('title: "Your Business"'),
@@ -167,12 +185,15 @@ check(
     'industry: { category: a.industryCategory || "", subcategory: a.industrySubcategory || "" }',
   ),
 );
+const pickerBody = html.slice(
+  html.indexOf("function buildIndustryPicker()"),
+  html.indexOf("/* ---------- wizard ---------- */"),
+);
 check(
-  "a pick (or Change) banks the step's typed values before re-rendering, so un-collected typing is never lost (Dec 26, 2026)",
-  html.includes("collectStep();\n          renderStep();") &&
-    html.includes(
-      'change.addEventListener("click", function () {\n            collectStep();',
-    ),
+  "the dropdowns never re-render the step, so un-collected typing can never be lost to a pick (the Dec 26, 2026 banking fix, kept by construction)",
+  !pickerBody.includes("renderStep(") &&
+    pickerBody.includes("state.answers.industryCategory = catSel.value") &&
+    pickerBody.includes('opt.getAttribute("data-category")'),
 );
 
 // --- Console storage. ---

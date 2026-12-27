@@ -48,7 +48,7 @@
       h1, h2, h3 { font-family: "Poppins", "Inter", system-ui, sans-serif; line-height: 1.15; margin: 0; }
       p { margin: 0; }
       a { color: var(--cyan); }
-      a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
         outline: 3px solid var(--cyan); outline-offset: 2px; border-radius: 6px;
       }
       header {
@@ -64,9 +64,20 @@
       .bar .home:hover { color: #fff; }
       main {
         flex: 1; width: 100%; max-width: 880px; margin: 0 auto;
-        padding: 8px 20px 6px;
-        display: flex; flex-direction: column; justify-content: center;
+        padding: 14px 20px 6px;
+        /* Top-anchored (Dec 27, 2026 — Josh: "a lot of space
+           unused up here… move the whole thing up some"): the
+           old vertical centering left a dead band under the
+           header that grew with the window height (measured
+           109px at 1080p). Content now starts just below the
+           header on every screen — plan, wizard steps, done. */
+        display: flex; flex-direction: column; justify-content: flex-start;
       }
+      /* Horizontal fit guards (Dec 27, 2026): nothing in the
+         shell may ever push past the viewport sideways. */
+      body { overflow-x: hidden; }
+      img, input, select, textarea { max-width: 100%; }
+      .stepcard, .progress, .navrow { min-width: 0; }
       .screen { display: none; }
       .screen.active { display: block; animation: fade .18s ease-in; }
       @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
@@ -128,7 +139,7 @@
       .skip:hover { color: var(--ink); }
 
       /* wizard */
-      .progress { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+      .progress { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
       .progress .ptext { color: var(--ink-mute); font-size: 13.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; line-height: 1.35; }
       .dots { display: flex; gap: 6px; margin-left: auto; }
       .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); display: block; }
@@ -136,36 +147,36 @@
       .dots i.done { background: var(--blue); }
       .stepcard {
         background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-        padding: 10px 20px 6px;
+        padding: 10px 20px 4px;
       }
       .stepcard h2 { font-size: 22px; font-weight: 700; margin-bottom: 2px; }
       .stepcard .hint { color: var(--ink-soft); font-size: 14.5px; margin-bottom: 2px; }
-      label { display: block; font-size: 13.5px; color: var(--ink-mute); margin: 6px 0 4px; font-weight: 600; line-height: 1.35; }
+      label { display: block; font-size: 13.5px; color: var(--ink-mute); margin: 5px 0 3px; font-weight: 600; line-height: 1.35; }
       label .req { color: var(--gold); }
       input[type=text], input[type=email], input[type=tel], textarea {
         width: 100%; background: var(--navy-panel); border: 1px solid var(--line);
-        border-radius: 10px; color: var(--ink); padding: 9px 13px; font-size: 15.5px; font: inherit; line-height: 1.35;
+        border-radius: 10px; color: var(--ink); padding: 8px 13px; font-size: 15.5px; font: inherit; line-height: 1.35;
       }
       textarea { min-height: 108px; resize: vertical; }
       input[type=file] { color: var(--ink-soft); font-size: 14.5px; margin: 2px 0 4px; }
-      .ferr { color: var(--red); font-size: 14.5px; min-height: 20px; margin-top: 6px; }
-      /* industry picker (Tier 1 taxonomy, Dec 23, 2026; dropdown
-         accordion + flat search results, Dec 26, 2026) */
-      .ind-wrap { position: relative; }
-      .ind-list { position: absolute; left: 0; right: 0; top: 100%; z-index: 40; max-height: min(264px, 50vh); overflow-y: auto; margin-top: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--navy-panel); box-shadow: 0 18px 40px rgba(2, 4, 26, .5); }
-      .ind-cat-btn { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; background: none; border: 0; border-top: 1px solid var(--line); color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 11px 13px; cursor: pointer; text-align: left; }
-      .ind-cat-btn:first-child { border-top: 0; }
-      .ind-cat-btn:hover { color: var(--cyan); }
-      .ind-cat-btn::after { content: ""; flex: none; width: 8px; height: 8px; border-right: 2px solid var(--ink-mute); border-bottom: 2px solid var(--ink-mute); transform: rotate(45deg); transition: transform .15s ease; }
-      .ind-cat-btn[aria-expanded="true"]::after { transform: rotate(225deg); }
-      .ind-sub { display: block; width: 100%; text-align: left; background: none; border: 0; color: var(--ink); font: inherit; font-size: 15px; padding: 8px 13px 8px 22px; cursor: pointer; }
-      .ind-sub:hover { background: rgba(255,255,255,.06); color: var(--cyan); }
-      .ind-parent { color: var(--ink-mute); font-size: 13px; }
-      .ind-empty { padding: 14px 13px; color: var(--ink-soft); font-size: 14.5px; }
+      .ferr { color: var(--red); font-size: 14.5px; min-height: 14px; margin-top: 4px; }
+      /* industry picker (Tier 1 taxonomy, Dec 23, 2026; true
+         dropdowns, Dec 27, 2026 — Josh, looking at the Dec 26
+         accordion: "This is not a dropdown," and its floating
+         panel sat out of whack over the pill-shaped nav buttons
+         behind it. The accordion and its absolute overlay panel
+         are gone: two native <select> dropdowns in normal flow,
+         same width as every other field, nothing floating over
+         anything.) */
+      .ind-selects { display: grid; gap: 7px; margin-top: 7px; }
+      select {
+        width: 100%; background: var(--navy-panel); border: 1px solid var(--line);
+        border-radius: 10px; color: var(--ink); padding: 8px 13px; font-size: 15.5px; font: inherit; line-height: 1.35;
+      }
+      select:disabled { opacity: .55; }
+      select option { background: var(--navy-panel); color: var(--ink); }
+      .ind-empty { padding: 10px 2px 2px; color: var(--ink-soft); font-size: 14.5px; }
       .fhelp { color: var(--ink-soft); font-size: 13.5px; margin: 3px 0 0; }
-      .ind-picked { display: flex; align-items: center; gap: 10px; margin-top: 8px; background: var(--navy-panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 13px; font-size: 15px; }
-      .ind-picked b { font-weight: 700; }
-      .ind-change { margin-left: auto; background: none; border: 0; color: var(--cyan); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: underline; }
 
       /* confirmation */
       .stages { margin: 16px 0 4px; display: grid; gap: 9px; }
@@ -708,83 +719,69 @@
       function buildIndustryPicker() {
         var box = document.createElement("div");
         box.className = "ind-wrap";
-        var pickedCat = state.answers.industryCategory || "";
-        var pickedSub = state.answers.industrySubcategory || "";
-        if (pickedCat && pickedSub) {
-          var chip = document.createElement("div");
-          chip.className = "ind-picked";
-          var txt = document.createElement("span");
-          var b = document.createElement("b");
-          b.textContent = pickedSub;
-          txt.appendChild(b);
-          txt.appendChild(document.createTextNode(" \u00b7 " + pickedCat));
-          var change = document.createElement("button");
-          change.type = "button";
-          change.className = "ind-change";
-          change.textContent = "Change";
-          change.addEventListener("click", function () {
-            collectStep();
-            state.answers.industryCategory = "";
-            state.answers.industrySubcategory = "";
-            renderStep();
-          });
-          chip.appendChild(txt);
-          chip.appendChild(change);
-          box.appendChild(chip);
-          return box;
-        }
+        /* True dropdowns (Josh, Dec 27, 2026): the Dec 26
+           accordion was not the dropdown he ordered, and its
+           floating panel overlapped the pill-shaped nav buttons
+           behind it, edges out of line with the fields above.
+           Now: the standing "Search Your Industry" field on top,
+           then two native <select> dropdowns in normal flow —
+           Category (the 20 mains, A–Z), then Industry (that
+           main's Tier 1 leaves, A–Z), disabled until a category
+           is chosen. Nothing is positioned over anything else.
+           Typing in the search turns the Industry dropdown into
+           a flat A–Z list of every matching leaf across all
+           categories, each naming its parent category alongside;
+           picking one sets the Category dropdown to match. A
+           pick stores exactly the same category + subcategory
+           answers it always has, and neither dropdown re-renders
+           the step, so typed values elsewhere can never be lost. */
+        function alphaCmp(a, b) { return a.localeCompare(b); }
+        var CATS = INDUSTRIES.map(function (cat) {
+          return { name: cat.name, subs: cat.subs.slice().sort(alphaCmp) };
+        }).sort(function (a, b) { return alphaCmp(a.name, b.name); });
+
         var search = document.createElement("input");
         search.type = "text";
         search.id = "f-industry";
         search.placeholder = "Search Your Industry";
         search.setAttribute("aria-label", "Search your industry");
         search.autocomplete = "off";
-        var list = document.createElement("div");
-        list.className = "ind-list";
-        /* Dropdown accordion (Josh, Dec 26, 2026): the flat
-           grouped list was a scroll marathon. The taxonomy data
-           above stays in its curated order; the picker presents
-           a sorted view — categories A–Z, subcategories A–Z —
-           one category open at a time. While a search term is
-           present the accordion gives way to a flat list of the
-           matching subcategories, each naming its parent
-           category alongside. A pick stores exactly the same
-           category + subcategory answers it always has. */
-        function alphaCmp(a, b) { return a.localeCompare(b); }
-        var CATS = INDUSTRIES.map(function (cat) {
-          return { name: cat.name, subs: cat.subs.slice().sort(alphaCmp) };
-        }).sort(function (a, b) { return alphaCmp(a.name, b.name); });
-        var openCat = "";
-        function pickIndustry(cat, sub) {
-          state.answers.industryCategory = cat.name;
-          state.answers.industrySubcategory = sub;
-          /* Bank the step's live field values before the
-             re-render, or anything typed but not yet collected
-             by a Back/Continue click is lost (Dec 26, 2026). */
-          collectStep();
-          renderStep();
+
+        var selects = document.createElement("div");
+        selects.className = "ind-selects";
+        var catSel = document.createElement("select");
+        catSel.id = "f-industry-category";
+        catSel.setAttribute("aria-label", "Category");
+        var subSel = document.createElement("select");
+        subSel.id = "f-industry-subcategory";
+        subSel.setAttribute("aria-label", "Industry");
+        selects.appendChild(catSel);
+        selects.appendChild(subSel);
+
+        var empty = document.createElement("div");
+        empty.className = "ind-empty";
+        empty.hidden = true;
+
+        function addOption(sel, value, text, catName, isPlaceholder) {
+          var opt = document.createElement("option");
+          opt.value = value;
+          opt.textContent = text;
+          if (catName) opt.setAttribute("data-category", catName);
+          if (isPlaceholder) { opt.disabled = true; opt.selected = true; }
+          sel.appendChild(opt);
+          return opt;
         }
-        function subButton(cat, sub, withParent) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "ind-sub";
-          if (withParent) {
-            var nm = document.createElement("span");
-            nm.textContent = sub;
-            var par = document.createElement("span");
-            par.className = "ind-parent";
-            par.textContent = " \u00b7 " + cat.name;
-            btn.appendChild(nm);
-            btn.appendChild(par);
-          } else {
-            btn.textContent = sub;
-          }
-          btn.addEventListener("click", function () { pickIndustry(cat, sub); });
-          return btn;
+        function fillCategories() {
+          catSel.innerHTML = "";
+          addOption(catSel, "", "Category — Choose One", "", true);
+          CATS.forEach(function (cat) { addOption(catSel, cat.name, cat.name, "", false); });
+          if (state.answers.industryCategory) catSel.value = state.answers.industryCategory;
         }
-        function renderList() {
+        function renderDropdowns() {
           var q = search.value.trim().toLowerCase();
-          list.innerHTML = "";
+          subSel.innerHTML = "";
+          empty.hidden = true;
+          empty.textContent = "";
           if (q) {
             var hits = [];
             CATS.forEach(function (cat) {
@@ -795,42 +792,55 @@
             });
             hits.sort(function (a, b) { return alphaCmp(a.sub, b.sub); });
             if (!hits.length) {
-              var empty = document.createElement("div");
-              empty.className = "ind-empty";
+              addOption(subSel, "", "Industry", "", true);
+              subSel.disabled = true;
               empty.textContent = INDUSTRY_EMPTY_LINE;
-              list.appendChild(empty);
+              empty.hidden = false;
               return;
             }
-            hits.forEach(function (hit) { list.appendChild(subButton(hit.cat, hit.sub, true)); });
+            addOption(subSel, "", "Industry — Choose One", "", true);
+            subSel.disabled = false;
+            hits.forEach(function (hit) {
+              var opt = addOption(subSel, hit.sub, hit.sub, hit.cat.name, false);
+              opt.textContent = hit.sub + " \u00b7 " + hit.cat.name;
+            });
+            if (state.answers.industrySubcategory) subSel.value = state.answers.industrySubcategory;
             return;
           }
-          CATS.forEach(function (cat, i) {
-            var open = openCat === cat.name;
-            var h = document.createElement("button");
-            h.type = "button";
-            h.className = "ind-cat-btn";
-            h.textContent = cat.name;
-            h.setAttribute("aria-expanded", open ? "true" : "false");
-            h.setAttribute("aria-controls", "ind-subs-" + i);
-            h.addEventListener("click", function () {
-              openCat = open ? "" : cat.name;
-              renderList();
-            });
-            list.appendChild(h);
-            if (open) {
-              var group = document.createElement("div");
-              group.id = "ind-subs-" + i;
-              group.setAttribute("role", "group");
-              group.setAttribute("aria-label", cat.name);
-              cat.subs.forEach(function (sub) { group.appendChild(subButton(cat, sub, false)); });
-              list.appendChild(group);
-            }
-          });
+          var cat = null;
+          CATS.forEach(function (c) { if (c.name === catSel.value) cat = c; });
+          if (!cat) {
+            addOption(subSel, "", "Industry — Pick A Category First", "", true);
+            subSel.disabled = true;
+            return;
+          }
+          addOption(subSel, "", "Industry — Choose One", "", true);
+          subSel.disabled = false;
+          cat.subs.forEach(function (sub) { addOption(subSel, sub, sub, cat.name, false); });
+          if (state.answers.industryCategory === cat.name && state.answers.industrySubcategory) {
+            subSel.value = state.answers.industrySubcategory;
+          }
         }
-        search.addEventListener("input", renderList);
-        renderList();
+        catSel.addEventListener("change", function () {
+          state.answers.industryCategory = catSel.value;
+          state.answers.industrySubcategory = "";
+          search.value = "";
+          renderDropdowns();
+        });
+        subSel.addEventListener("change", function () {
+          var opt = subSel.options[subSel.selectedIndex];
+          var cat = { name: opt ? (opt.getAttribute("data-category") || catSel.value) : catSel.value };
+          var sub = subSel.value;
+          state.answers.industryCategory = cat.name;
+          state.answers.industrySubcategory = sub;
+          if (cat.name && catSel.value !== cat.name) catSel.value = cat.name;
+        });
+        search.addEventListener("input", renderDropdowns);
+        fillCategories();
+        renderDropdowns();
         box.appendChild(search);
-        box.appendChild(list);
+        box.appendChild(selects);
+        box.appendChild(empty);
         return box;
       }
 
