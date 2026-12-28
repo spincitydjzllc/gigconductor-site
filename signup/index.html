@@ -315,7 +315,14 @@
 
     <script>
       "use strict";
-      var API = new URLSearchParams(location.search).get("api") || "https://admin.gigconductor.com";
+      // SECURITY (cold pass M6, Dec 27, 2026): the API origin
+      // is hardcoded — it used to be overridable with a ?api=
+      // query parameter, so a crafted link on this trusted
+      // domain could send the whole wizard payload (business
+      // + owner details, roster, rates) to an attacker's
+      // server and follow its fake checkoutUrl into a
+      // payment-phishing page. No override, on any hostname.
+      var API = "https://admin.gigconductor.com";
 
       var state = {
         tiers: [],
