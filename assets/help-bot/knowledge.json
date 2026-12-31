@@ -1,13 +1,8 @@
 {
   "generatedAt": "2026-12-21T12:46:32.566Z",
-  "source": "Built from the live pages of this repo (features/, industries/) + tools/help-bot-answers.json. Prices/Pilot count come from the console tiers API at runtime.",
+  "source": "Built from the live pages of this repo (features/, industries/) + tools/help-bot-answers.json. Prices come from the console tiers API at runtime.",
   "tagline": "You Build The Business. We Conduct The Rest.",
   "fallbackTiers": [
-    {
-      "key": "pilot",
-      "name": "Pilot",
-      "price": 79
-    },
     {
       "key": "standard",
       "name": "Standard",
@@ -17,6 +12,11 @@
       "key": "deluxe",
       "name": "Deluxe",
       "price": 249
+    },
+    {
+      "key": "maestro",
+      "name": "Maestro",
+      "price": 449
     }
   ],
   "features": [
@@ -317,7 +317,7 @@
       ]
     },
     {
-      "answer": "Enter it at sign up — the signup page has a code field, and the code’s deal applies automatically. Codes carry their own terms (beta and founding codes can carry a free period, up to lifetime), and I can’t promise what a specific code grants — the signup page shows the deal in plain words before you commit.",
+      "answer": "Enter it at sign up — the signup page has a code field, and the code’s deal applies automatically. Codes carry their own terms, and I can’t promise what a specific code grants — the signup page shows the deal in plain words before you commit.",
       "id": "promo-code",
       "links": [
         {
@@ -617,7 +617,7 @@
         "pay (up front|upfront)",
         "two months off"
       ],
-      "answer": "Yes — paying yearly takes two months off: you pay for ten months and get twelve. Standard is $1,490 a year, Deluxe is $2,490 a year, and Pilot is $790 a year. It’s still one flat price per business, never per seat.",
+      "answer": "Yes — paying yearly takes two months off: you pay for ten months and get twelve. Standard is $1,490 a year, Deluxe is $2,490 a year, and Maestro is $4,490 a year. It’s still one flat price per business, never per seat.",
       "links": [
         {
           "href": "/pricing/",
@@ -670,7 +670,7 @@
         "extra logins",
         "additional logins"
       ],
-      "answer": "Standard includes up to 3 manager logins. Deluxe and Pilot include unlimited manager logins.",
+      "answer": "Standard includes up to 3 manager logins. Deluxe and Maestro include unlimited manager logins.",
       "links": [
         {
           "href": "/pricing/",
@@ -688,7 +688,7 @@
         "free demo",
         "demo account"
       ],
-      "answer": "There’s no free trial — the Pilot founding offer is the way in: $79/mo for the full Deluxe feature set, grandfathered for life while the 20 spots last.",
+      "answer": "There’s no free trial. Every business starts on one of the three tiers — Standard, Deluxe or Maestro — and the Pricing page has the full picture.",
       "links": [
         {
           "href": "/pricing/",

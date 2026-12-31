@@ -235,6 +235,6 @@
       if (d && Array.isArray(d.tiers)) tiers = d.tiers;
     })
     .catch(function () {
-      /* Fallback prices live in knowledge.json; no Pilot count is stated. */
+      /* Fallback prices live in knowledge.json. */
     });
 })();

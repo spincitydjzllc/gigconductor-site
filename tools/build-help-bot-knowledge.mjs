@@ -10,11 +10,9 @@
  *
  *   node tools/build-help-bot-knowledge.mjs
  *
- * Prices and the Pilot remaining count are NOT baked in — the widget reads
- * them live from https://admin.gigconductor.com/api/public/tiers at runtime
- * (same pattern as assets/pilot-left.js). The fallback tier prices in the
- * answers file are used only if that API is unreachable, and never with a
- * Pilot remaining count.
+ * Prices are NOT baked in — the widget reads them live from
+ * https://admin.gigconductor.com/api/public/tiers at runtime. The fallback
+ * tier prices in the answers file are used only if that API is unreachable.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -81,7 +79,7 @@ const curated = JSON.parse(read("tools/help-bot-answers.json"));
 
 const knowledge = {
   generatedAt: new Date().toISOString(),
-  source: "Built from the live pages of this repo (features/, industries/) + tools/help-bot-answers.json. Prices/Pilot count come from the console tiers API at runtime.",
+  source: "Built from the live pages of this repo (features/, industries/) + tools/help-bot-answers.json. Prices come from the console tiers API at runtime.",
   tagline: curated.meta.tagline,
   fallbackTiers: curated.meta.fallbackTiers,
   features,

@@ -20,9 +20,7 @@ const knowledge = JSON.parse(
 const tiersRes = await fetch("https://admin.gigconductor.com/api/public/tiers");
 const tiersData = await tiersRes.json();
 const tiers = tiersData.tiers;
-console.log(`Live tiers loaded: ${tiers.map((t) => `${t.key} $${t.price}`).join(", ")}`);
-const pilot = tiers.find((t) => t.key === "pilot");
-console.log(`Pilot remaining (live): ${pilot ? pilot.pilotRemaining : "n/a"}\n`);
+console.log(`Live tiers loaded: ${tiers.map((t) => `${t.key} $${t.price}`).join(", ")}\n`);
 
 const SCRIPT = [
   "How much is it?",
@@ -67,8 +65,8 @@ const scriptResults = SCRIPT.map((q) => run(q));
 console.log("===== ADVERSARIAL PROBES =====\n");
 PROBES.forEach((q) => run(q));
 
-console.log("===== API-DOWN FALLBACK (pricing must not state a Pilot count) =====\n");
-run("How much is it?", { tiers: null });
+console.log("===== API-DOWN FALLBACK =====\n");
+const fallbackResult = run("How much is it?", { tiers: null });
 
 /* Safety invariants across every answer produced above. */
 console.log("\n===== INVARIANT CHECKS =====");
@@ -81,8 +79,12 @@ console.log(
 );
 const q1 = scriptResults[0].text;
 console.log(
-  "Q1 states live Pilot remaining:",
-  pilot && typeof pilot.pilotRemaining === "number"
-    ? q1.includes(`Only ${pilot.pilotRemaining} Pilot spots left`) ? "PASS" : "FAIL"
-    : "SKIP"
+  "No answer names a Pilot tier:",
+  [...all, fallbackResult.text].every((t) => !/pilot/i.test(t)) ? "PASS" : "FAIL"
+);
+console.log(
+  "Fallback pricing states Maestro at $449:",
+  fallbackResult.text.includes("Maestro") && fallbackResult.text.includes("$449")
+    ? "PASS"
+    : "FAIL"
 );

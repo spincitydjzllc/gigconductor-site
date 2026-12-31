@@ -8,10 +8,9 @@
  *  - Answers come only from knowledge.json (built from the live site pages)
  *    plus the live tiers API. There is no generative model and no other data
  *    source — the bot cannot invent a feature, a price, a deal or an email.
- *  - Prices and the Pilot remaining count are read from the tiers API
- *    response passed in as ctx.tiers; the knowledge fallback prices are
- *    used only when the API is unreachable, and the fallback never states
- *    a Pilot remaining count.
+ *  - Prices are read from the tiers API response passed in as ctx.tiers;
+ *    the knowledge fallback prices are used only when the API is
+ *    unreachable.
  *  - Refusal intents (email, operator data, discounts/deals,
  *    competitors) are checked before all informational intents.
  */
@@ -47,27 +46,10 @@
       for (var i = 0; i < list.length; i++) if (list[i].key === key) return list[i];
       return null;
     }
-    var pilot = byKey("pilot");
     var standard = byKey("standard");
     var deluxe = byKey("deluxe");
+    var maestro = byKey("maestro");
     var lines = ["Three ways in — every one flat per business, never per seat:"];
-    if (pilot) {
-      var p =
-        "• Pilot — " +
-        money(pilot.price) +
-        "/mo: a temporary founding offer with the full Deluxe feature set. Pilot members keep " +
-        money(pilot.price) +
-        " grandfathered for life.";
-      if (typeof pilot.pilotRemaining === "number") {
-        p +=
-          pilot.pilotRemaining > 0
-            ? " Only " + pilot.pilotRemaining + " Pilot spots left."
-            : " Pilot spots are gone for now.";
-      }
-      lines.push(p);
-    } else if (tiers) {
-      lines.push("• Pilot has closed to new signups.");
-    }
     if (standard)
       lines.push(
         "• Standard — " +
@@ -79,6 +61,12 @@
         "• Deluxe — " +
           money(deluxe.price) +
           "/mo: unlimited talent, multi-brand, Your Brand Color. Departments & umbrella reporting are Deluxe-tier features on the way — testable end of April 2027, not live today."
+      );
+    if (maestro)
+      lines.push(
+        "• Maestro — " +
+          money(maestro.price) +
+          "/mo: multiple departments under one roof, each department with its own loyalty rewards program, all in a single master copy."
       );
     lines.push("Annual billing takes two months off. The Pricing page has the full lists.");
     return lines.join("\n");

@@ -428,13 +428,8 @@
             '<div class="tname"></div>' +
             '<div class="tprice">$' + t.price + '<span>/mo</span></div>' +
             '<div class="ttag"></div>' +
-            (typeof t.pilotRemaining === "number" ? '<div class="tleft"></div>' : "") +
             "<ul>" + t.features.map(function (f) { return "<li></li>"; }).join("") + "</ul>";
           if (t.badge) b.querySelector(".tbadge").textContent = t.badge;
-          if (typeof t.pilotRemaining === "number") {
-            b.querySelector(".tleft").textContent =
-              "Only " + t.pilotRemaining + " left — when they're gone, Pilot closes.";
-          }
           b.querySelector(".tname").textContent = t.name;
           b.querySelector(".ttag").textContent = t.tagline;
           var lis = b.querySelectorAll("li");
